@@ -1,14 +1,6 @@
 import React from 'react';
 
 const EducationCard = ({ education }) => {
-  const cardStyle = {
-    padding: '1.5rem',
-    border: '1px solid #e9ecef',
-    borderRadius: '0.5rem',
-    transition: 'all 0.3s ease',
-    backgroundColor: '#fff'
-  };
-
   const schoolStyle = {
     fontWeight: 600,
     color: '#212529',
@@ -38,38 +30,16 @@ const EducationCard = ({ education }) => {
     fontWeight: 500
   };
 
-  const imageStyle = {
-    width: '100%',
-    height: '140px',
-    objectFit: 'contain',
-    border: '1px solid #dee2e6',
-    padding: '0.75rem',
-    backgroundColor: '#fff'
-  };
-
   return (
-    <div 
-      className="education-card mb-4" 
-      style={cardStyle}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = '0 0.5rem 1rem rgba(0, 0, 0, 0.15)';
-        e.currentTarget.style.transform = 'translateY(-2px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = 'none';
-        e.currentTarget.style.transform = 'translateY(0)';
-      }}
-    >
-      <div className="row align-items-center">
+    <div className="profile-card education-card mb-4">
+      <div className="row g-4 align-items-stretch">
         {/* 左側圖片（如果有的話） */}
         {education.image && (
           <div className="col-md-3 col-sm-4">
-            <div className="education-image">
+            <div className="profile-card-media logo-media education-image">
               <img 
                 src={education.image} 
                 alt={education.school}
-                className="img-fluid rounded shadow-sm"
-                style={imageStyle}
               />
             </div>
           </div>

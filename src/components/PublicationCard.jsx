@@ -1,14 +1,6 @@
 import React from 'react';
 
 const PublicationCard = ({ publication }) => {
-  const cardStyle = {
-    padding: '1.5rem',
-    border: '1px solid #e9ecef',
-    borderRadius: '0.5rem',
-    transition: 'all 0.3s ease',
-    backgroundColor: '#fff'
-  };
-
   const titleStyle = {
     fontWeight: 600,
     color: '#212529',
@@ -24,35 +16,19 @@ const PublicationCard = ({ publication }) => {
     fontSize: '0.75rem'
   };
 
-  const imageStyle = {
-    width: '100%',
-    height: '150px',
-    objectFit: 'cover',
-    display: 'block'
-  };
-
   return (
     <div
       id={publication.id}
-      className="publication-card mb-4"
-      style={cardStyle}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = '0 0.5rem 1rem rgba(0, 0, 0, 0.15)';
-        e.currentTarget.style.transform = 'translateY(-2px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = 'none';
-        e.currentTarget.style.transform = 'translateY(0)';
-      }}
+      className="profile-card publication-card mb-4"
     >
-      <div className="row">
+      <div className="row g-4 align-items-stretch">
         <div className="col-md-3 col-sm-4">
-          <img
-            src={publication.image}
-            alt={publication.title}
-            className="img-fluid rounded shadow-sm"
-            style={imageStyle}
-          />
+          <div className="profile-card-media publication-media">
+            <img
+              src={publication.image}
+              alt={publication.title}
+            />
+          </div>
         </div>
 
         <div className="col-md-9 col-sm-8">
