@@ -10,7 +10,7 @@ export const resumeData = {
     address: "Taipei, Taiwan",
     phone: "",
     email: "111306078@g.nccu.edu.tw",
-description: `I am an upcoming M.S./Ph.D. student in Computer Science (Artificial Intelligence) at 2026 Fall. I recently graduated from National Chengchi University with a double major in Information Management and Artificial Intelligence Applications, where I conducted research under the guidance of <a href="https://homepage.iis.sinica.edu.tw/pages/tirongwu/index_zh.html" target="_blank" rel="noopener noreferrer">Prof. Ti-rong Wu</a> (Academia Sinica), <a href="https://mis2.nccu.edu.tw/zh_tw/Faculty/Faculty_01/FANG-YU-33653605" target="_blank" rel="noopener noreferrer">Prof. Fang Yu</a> (NCCU), <a href="https://www.futuremedialab.tw/contact" target="_blank" rel="noopener noreferrer">Prof. Lyn Chao-ling Chen</a> (NCCU), and <a href="https://sites.google.com/site/matf0123/home" target="_blank" rel="noopener noreferrer">Prof. Tengfei Ma</a> (SBU). My research interests span AI agents, Information Retrieval, Adversarial Machine Learning, Trustworthy AI, Theory of Mind in AI, Deep Reinforcement Learning, and Reasoning in Large Language Models and Structured Knowledge. If you are interested in collaborating, please feel free to reach out!`,
+description: `I am an incoming M.S. student in Computer Science at the University of Illinois Urbana-Champaign (UIUC), starting in Fall 2026. I recently graduated from National Chengchi University with a double major in Information Management and Artificial Intelligence Applications, where I conducted research under the guidance of <a href="https://homepage.iis.sinica.edu.tw/pages/tirongwu/index_zh.html" target="_blank" rel="noopener noreferrer">Prof. Ti-rong Wu</a> (Academia Sinica), <a href="https://mis2.nccu.edu.tw/zh_tw/Faculty/Faculty_01/FANG-YU-33653605" target="_blank" rel="noopener noreferrer">Prof. Fang Yu</a> (NCCU), <a href="https://www.futuremedialab.tw/contact" target="_blank" rel="noopener noreferrer">Prof. Lyn Chao-ling Chen</a> (NCCU), and <a href="https://sites.google.com/site/matf0123/home" target="_blank" rel="noopener noreferrer">Prof. Tengfei Ma</a> (SBU). My research interests span AI agents, Information Retrieval, Adversarial Machine Learning, Trustworthy AI, Theory of Mind in AI, Deep Reinforcement Learning, and Reasoning in Large Language Models and Structured Knowledge. If you are interested in collaborating, please feel free to reach out!`,
     profileImage: "assets/img/ted_cover.jpg",
     socialLinks: [
       { platform: "linkedin", url: "https://linkedin.com/in/teddyagee", icon: "fab fa-linkedin-in" },
@@ -24,6 +24,14 @@ description: `I am an upcoming M.S./Ph.D. student in Computer Science (Artificia
   // 最新消息
   news: [
     {
+      date: "Aug. 2026",
+      content: `I am excited to share that I will join the <strong>M.S. in Computer Science (MSCS)</strong> program at the <a href="https://siebelschool.illinois.edu/academics/graduate/ms-program" target="_blank" rel="noopener noreferrer">University of Illinois Urbana-Champaign (UIUC)</a> in Fall 2026!`
+    },
+    {
+      date: "Jul. 2026",
+      content: `Our new paper <strong>MANTA: Multi-Agent Network Topology Adaptation for Self-Evolving Multi-Agent Systems</strong> is now available on <a href="https://arxiv.org/abs/2607.28527" target="_blank" rel="noopener noreferrer">arXiv</a>!`
+    },
+    {
 date: "Feb. 2026",
 content: `Nominated as reviewer for 3 ICLR workshops. Also, I am currently collaborating on new research with Prof. Hansen Huang at Academia Sinica and Prof. Claire Cardie’s group at Cornell University on evaluating multi-agent systems! Stay tuned for more updates!`
     },
@@ -33,29 +41,6 @@ content: `Awarded the <a href="http://www.ta-yung.com.tw/" target="_blank" rel="
 <strong>National Lin Hsiung Chen Foundation Scholarship</strong>
 </a> (for the top 1 AI and MIS student).`
     },
-    {
-      date: "Oct. 2025",
-      content: `Our paper <strong>Aging Decline in Basketball Career Trend Prediction Based on Machine Learning and LSTM Model</strong> 
-      is accepted at 
-      <a href="https://tanet2025.niu.edu.tw/" target="_blank" rel="noopener noreferrer">
-      TANET 2025 Main Track</a>!`
-    },
-    {
-      date: "Sep. 2025",
-      content: `Our paper <strong>Observer, Not Player</strong> is accepted at 
-      <a href="https://reasoning-workshop.github.io/" target="_blank" rel="noopener noreferrer">
-      NeurIPS 2025 Workshop on Foundations of Reasoning in Language Models (FoRLM)</a> 
-      and 
-      <a href="https://sites.google.com/view/law-2025" target="_blank" rel="noopener noreferrer">
-      Workshop on Bridging Language, Agents, and World Models (LAW)</a>!`
-    },
-    {
-      date: "Jun. 2025",
-      content: `Our paper <strong>DeRAG: Black-box Adversarial Attacks on Retrieval-Augmented Generation Applications via Prompt Injection</strong> 
-      is accepted at 
-      <a href="https://kdd-prompt-optimization-workshop.github.io/kdd-2025-prompt-optimization/" target="_blank" rel="noopener noreferrer">
-      KDD 2025 Workshop on Prompt Optimization</a>!`
-    }
   ],
 
 
@@ -67,6 +52,8 @@ content: `Awarded the <a href="http://www.ta-yung.com.tw/" target="_blank" rel="
       period: "Jan. 2026 – Present",
       description: `Working with Prof. Hansen Huang at Academia Sinica and Prof. Claire Cardie's group  at Cornell University on developing a novel framework for evaluating multi-agent systems.`,
       image: "/assets/img/academia sinica.jpg",
+      note: "MANTA",
+      link: "#manta",
     },
     {
       title: "Research Assistant",
@@ -129,6 +116,16 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
   // 教育背景
   education: [
     {
+      school: "University of Illinois Urbana-Champaign (UIUC)",
+      degree: "Master of Science in Computer Science (MSCS)",
+      field: "Incoming Graduate Student",
+      period: "Aug. 2026 – Present",
+      image: "/assets/img/uiuc-logo.svg",
+      links: {
+        website: "https://siebelschool.illinois.edu/academics/graduate/ms-program"
+      }
+    },
+    {
       school: "National ChengChi University (NCCU)",
       degree: "Bachelor of Commerce in Management Information Systems",
       field: "Double Major in Bachelor of Science in Artificial Intelligence Applications",
@@ -181,6 +178,18 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
   // 出版物
   reviewerService: [
     {
+      title: "Industry Track",
+      conference: "EMNLP 2026",
+      website: "https://2026.emnlp.org/calls/industry_track/",
+      conferencePage: "https://openreview.net/group?id=EMNLP/2026/Industry_Track"
+    },
+    {
+      title: "The 2nd Workshop on Efficient Reasoning: Data, Algorithms, Systems, and Applications",
+      conference: "COLM 2026",
+      website: "https://wdlctc.github.io/efficient-reasoning-2026/",
+      conferencePage: "https://openreview.net/group?id=colmweb.org/COLM/2026/Workshop/Efficient_Reasoning/Reviewers"
+    },
+    {
       title: "The First Workshop on Efficient Reasoning",
       conference: "NeurIPS 2025",
       website: "https://efficient-reasoning.github.io/",
@@ -209,12 +218,31 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
 
   publications: [
     {
+      id: "manta",
+      title: "MANTA: Multi-Agent Network Topology Adaptation for Self-Evolving Multi-Agent Systems",
+      authors: "Huang, M. X., Wang, J., Lai, Y. C., Zhang, Z., Cardie, C., and Huang, H. H.",
+      category: "LLM Reasoning & Agents",
+      venue: "arXiv preprint arXiv:2607.28527",
+      status: "Preprint",
+      image: "/assets/img/manta-cover.png",
+      links: { pdf: "https://arxiv.org/abs/2607.28527" }
+    },
+    {
+      title: "OTTER: A Red-Teaming System for Toxicity-Evading Jailbreak Prompt Optimization",
+      authors: "Wang, J., Hsu, H. L., Lai, Y. C., Chen, N. C., and Yu, F.",
+      category: "Security & Interpretability",
+      venue: "arXiv preprint arXiv:2606.21077",
+      status: "Preprint",
+      image: "/assets/img/otter-cover.png",
+      links: { pdf: "https://arxiv.org/abs/2606.21077" }
+    },
+    {
       title: "MedAction: Towards Active Multi-turn Clinical Diagnostic LLMs",
       authors: "Hsu, H. L., Wang, Z., Zhang, D., Chen, N. C., Wang, J., Ding, J. E., Hsu, C. H., Wang, G., et al.",
       category: "LLM Reasoning & Agents",
-      venue: "arXiv preprint arXiv:2605.07305",
-      status: "Preprint",
-      image: "/assets/img/medaction.svg",
+      venue: "COLM 2026",
+      status: "Accepted",
+      image: "/assets/img/medaction-cover.png",
       links: {
         pdf: "https://arxiv.org/abs/2605.07305"
       }
@@ -225,7 +253,7 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
       category: "Security & Interpretability",
       venue: "KDD 2025 (Workshop on Prompt Optimization)",
       status: "Accepted",
-      image: "/assets/img/kdd_2025.jpg",
+      image: "/assets/img/derag-cover.png",
       links: {
         pdf: "https://arxiv.org/abs/2507.15042",
         promptfoo: "https://www.promptfoo.dev/lm-security-db/vuln/black-box-rag-rank-hijack-e0bc28ed",
@@ -238,7 +266,7 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
       category: "Multimodal",
       venue: "2024 International Computer Symposium, IEEE",
       status: "Accepted",
-      image: "/assets/img/IEEE.jpg",
+      image: "/assets/img/social-temperature-cover.png",
       links: {
         pdf: "https://ieeexplore.ieee.org/abstract/document/10959961",
       }
@@ -249,7 +277,7 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
       category: "LLM Reasoning & Agents",
       venue: "NeurIPS 2025 Workshop on LAW and FORLM (dual acceptance)",
       status: "Accepted",
-      image: "/assets/img/Neurips2025.jpg",
+      image: "/assets/img/observer-cover.png",
       links: {
         pdf: "https://arxiv.org/abs/2512.19210",
       }
@@ -260,7 +288,7 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
       category: "AI Algorithms in Real-World Applications",
       venue: "TANet 2025",
       status: "Accepted",
-      image: "/assets/img/basketball-analysis.svg",
+      image: "/assets/img/basketball-cover.png",
       links: {
         pdf: "https://arxiv.org/abs/2509.25858",
       }
@@ -287,6 +315,5 @@ Developed <strong>DeRAG</strong>, a novel black-box attack leveraging Differenti
     { name: "Publications", href: "#publications" },
     { name: "Reviewer Service", href: "#reviewer-service" },
     { name: "Awards", href: "#awards" },
-    { name: "Leadership", href: "#leadership" },
   ]
 };

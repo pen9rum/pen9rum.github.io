@@ -93,6 +93,17 @@ const ExperienceCard = ({ experience }) => {
               style={descriptionStyle}
               dangerouslySetInnerHTML={{ __html: experience.description }}
             />
+
+            {experience.note && (
+              <div className="mt-3">
+                <span className="badge bg-info text-dark me-2">{experience.note}</span>
+                {experience.link && (
+                  <a href={experience.link} className="btn btn-sm btn-outline-primary js-scroll-trigger">
+                    <i className="fas fa-arrow-down me-1"></i> View {experience.note}
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

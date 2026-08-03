@@ -27,14 +27,13 @@ const PublicationCard = ({ publication }) => {
   const imageStyle = {
     width: '100%',
     height: '150px',
-    objectFit: 'contain',
-    border: '1px solid #dee2e6',
-    padding: '0.75rem',
-    backgroundColor: '#fff'
+    objectFit: 'cover',
+    display: 'block'
   };
 
   return (
     <div
+      id={publication.id}
       className="publication-card mb-4"
       style={cardStyle}
       onMouseEnter={(e) => {

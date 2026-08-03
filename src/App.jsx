@@ -7,7 +7,6 @@ import Skills from './components/Skills';
 import Publications from './components/Publications';
 import ReviewerService from './components/ReviewerService';
 import Awards from './components/Awards';
-import Leadership from './components/Leadership';
 import Interests from './components/Interests';
 import { resumeData } from './data/resumeData';
 import './styles/styles.css';
@@ -116,9 +115,6 @@ const App = () => {
         <Awards awards={resumeData.awards} />
         <hr className="m-0" />
         
-        <Leadership leadership={resumeData.leadership} />
-        <hr className="m-0" />
-
       </div>
     </div>
   );

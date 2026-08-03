@@ -12,7 +12,8 @@ const ReviewerService = ({ reviewerService }) => {
   const titleStyle = {
     fontWeight: 600,
     color: '#212529',
-    lineHeight: 1.4
+    lineHeight: 1.4,
+    overflowWrap: 'anywhere'
   };
 
   const conferenceStyle = {
@@ -51,7 +52,7 @@ const ReviewerService = ({ reviewerService }) => {
               }}
             >
               <div className="d-flex flex-column flex-md-row justify-content-between gap-2">
-                <div>
+                <div style={{ minWidth: 0, flex: '1 1 32rem' }}>
                   <h5 className="mb-2" style={titleStyle}>
                     {service.title}
                     {service.outstanding && (
@@ -70,7 +71,10 @@ const ReviewerService = ({ reviewerService }) => {
                   </p>
                 </div>
 
-                <div className="reviewer-service-links text-md-end">
+                <div
+                  className="reviewer-service-links text-md-end"
+                  style={{ flex: '0 0 auto' }}
+                >
                   <a
                     href={service.website}
                     className="btn btn-sm btn-outline-primary me-2 mb-1"
