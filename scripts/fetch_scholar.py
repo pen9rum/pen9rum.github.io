@@ -2,8 +2,8 @@
 
 Writes src/data/scholar.json, which the site reads at build time. Papers that
 Scholar lists without an arXiv link are looked up on arXiv by title.
-Uses only the Python standard library. Paper cover images are generated on the
-site itself (src/components/PaperCover.jsx), so nothing else is downloaded.
+Also reads the author's citation total from alphaXiv (metrics.alphaxivCitations).
+Uses only the Python standard library.
 
 If Scholar blocks the request or the page cannot be parsed, the existing
 scholar.json is left untouched and the script exits with a non-zero code.
@@ -129,6 +129,25 @@ def find_arxiv_by_title(title: str) -> str | None | bool:
     return None
 
 
+def alphaxiv_citations(user: str, arxiv_urls: list) -> int | None:
+    """The author's citation total on alphaXiv, found via the author list of
+    one of their arXiv papers (matched by Google Scholar id). None if unknown."""
+    for u in arxiv_urls[:5]:
+        m = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]+\.[0-9]+)", u or "")
+        if not m:
+            continue
+        try:
+            raw = fetch(f"https://api.alphaxiv.org/v2/papers/{m.group(1)}/metadata", retries=1)
+            authors = json.loads(raw).get("data", {}).get("authors_v2") or []
+        except Exception:  # noqa: BLE001
+            continue
+        for a in authors:
+            r = a.get("researcher") or {}
+            if user in ((r.get("links") or {}).get("scholar") or "") and isinstance(r.get("citations"), int):
+                return r["citations"]
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--user", default=DEFAULT_USER)
@@ -157,6 +176,12 @@ def main() -> int:
         p["arxiv"] = found or None
         if found is None:  # arXiv answered: not there. Do not ask again.
             p["arxivChecked"] = True
+
+    ax = alphaxiv_citations(args.user, [p["arxiv"] for p in data["publications"] if p.get("arxiv")])
+    if ax is None:  # alphaXiv unreachable: keep the last known value
+        ax = old.get("metrics", {}).get("alphaxivCitations")
+    if ax is not None:
+        data["metrics"]["alphaxivCitations"] = ax
 
     # Skip rewriting when nothing but the timestamp changed, so scheduled runs
     # do not create empty commits.

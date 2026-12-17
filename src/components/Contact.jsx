@@ -14,7 +14,8 @@ const Contact = ({ personal, stats }) => (
       <SectionHeader title="Contact" />
       <p className="about-bio">
         I&apos;m always happy to talk about LLM agents, multi-agent systems, information seeking,
-        and trustworthy AI. Pick a time that works for you, or email me at{' '}
+        and trustworthy AI. Feel free to book a time that works for you first; if it doesn&apos;t fit my
+        schedule, I&apos;ll get back to you to find another one. You can also email me at{' '}
         <a href={`mailto:${personal.email}`}>{personal.email}</a>.
       </p>
       <div className="about-actions">

@@ -1,11 +1,10 @@
 import React from 'react';
 import BookingButton from './BookingButton';
 import { Entry, EntryList } from './Entry';
-import { publications, scholarMeta } from '../data/publications';
+import { scholarMeta } from '../data/publications';
 
 const About = ({ personal, news }) => {
   const { metrics } = scholarMeta;
-  const firstAuthored = publications.filter((p) => /first/i.test(p.role || '')).length;
 
   return (
     <section className="resume-section" id="about">
@@ -44,16 +43,19 @@ const About = ({ personal, news }) => {
               <a href={scholarMeta.profileUrl} target="_blank" rel="noopener noreferrer">
                 <strong>{metrics.hIndex ?? '—'}</strong><span>h-index</span>
               </a>
-              <a href="#publications" className="js-scroll-trigger">
-                <strong>{publications.length}</strong><span>papers</span>
+              <a href={scholarMeta.profileUrl} target="_blank" rel="noopener noreferrer">
+                <strong>{metrics.i10Index ?? '—'}</strong><span>i10-index</span>
               </a>
               <a href="#publications" className="js-scroll-trigger">
-                <strong>{firstAuthored}</strong><span>first / co-first</span>
+                <strong>{metrics.alphaxivCitations ?? '—'}</strong><span>alphaXiv citations</span>
               </a>
             </div>
 
             <div className="glance-label mt-3">Open to collaboration</div>
             <BookingButton className="btn btn-primary w-100" label="Book a Meeting" />
+            <p className="glance-note">
+              Feel free to book a slot first. If the time doesn&apos;t work for me, I&apos;ll reach out to find another one.
+            </p>
           </aside>
         </div>
 

@@ -40,7 +40,6 @@ const Publications = () => {
   const groups = useMemo(() => groupByYear(filterBy(active)), [active]);
 
   const { metrics } = scholarMeta;
-  const accepted = publications.filter((p) => p.status === 'Accepted' || p.status === 'Published').length;
 
   return (
     <section className="resume-section" id="publications">
@@ -57,11 +56,13 @@ const Publications = () => {
         <div className="stat-line">
           <div><strong>{metrics.citations ?? '—'}</strong><span>citations</span></div>
           <div><strong>{metrics.hIndex ?? '—'}</strong><span>h-index</span></div>
-          <div><strong>{publications.length}</strong><span>papers</span></div>
-          <div><strong>{accepted}</strong><span>accepted</span></div>
+          <div><strong>{metrics.i10Index ?? '—'}</strong><span>i10-index</span></div>
+          {metrics.alphaxivCitations != null && (
+            <div><strong>{metrics.alphaxivCitations}</strong><span>alphaXiv citations</span></div>
+          )}
         </div>
         <p className="sync-note">
-          Auto-synced from Google Scholar daily · last updated {formatDate(scholarMeta.updatedAt)}
+          Auto-synced from Google Scholar and alphaXiv daily · last updated {formatDate(scholarMeta.updatedAt)}
         </p>
 
         <div className="pub-tabs" role="tablist">

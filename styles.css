@@ -11811,3 +11811,11 @@ section.resume-section .resume-section-content {
   }
 }
 
+/* Booking note under the glance-card button */
+.about-glance .glance-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #6c757d;
+}
+
