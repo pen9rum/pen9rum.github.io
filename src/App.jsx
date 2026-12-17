@@ -1,120 +1,83 @@
 import React, { useEffect } from 'react';
 import Navigation from './components/Navigation';
 import About from './components/About';
+import Publications from './components/Publications';
 import Experience from './components/Experience';
 import Education from './components/Education';
-import Skills from './components/Skills';
-import Publications from './components/Publications';
-import ReviewerService from './components/ReviewerService';
+import Service from './components/Service';
 import Awards from './components/Awards';
-import Interests from './components/Interests';
+import Contact from './components/Contact';
 import { resumeData } from './data/resumeData';
+import { useVisitStats } from './utils/engagement';
 import './styles/styles.css';
 
 const App = () => {
+  const stats = useVisitStats();
+
   useEffect(() => {
-    // 等待 Bootstrap 載入完成
-    const initializeBootstrap = () => {
-      // 初始化 Bootstrap ScrollSpy
-      const initScrollSpy = () => {
-        if (window.bootstrap && document.body.querySelector('#sideNav')) {
-          try {
-            new window.bootstrap.ScrollSpy(document.body, {
-              target: '#sideNav',
-              rootMargin: '0px 0px -40%',
-            });
-          } catch (error) {
-            console.log('ScrollSpy initialization failed:', error);
-          }
-        }
-      };
+    document.body.id = 'page-top';
 
-      // 處理響應式導航欄收合
-      const initNavbarCollapse = () => {
-        const navbarToggler = document.querySelector('.navbar-toggler');
-        const responsiveNavItems = document.querySelectorAll('#navbarResponsive .nav-link');
-        
-        responsiveNavItems.forEach(responsiveNavItem => {
-          responsiveNavItem.addEventListener('click', () => {
-            if (navbarToggler && window.getComputedStyle(navbarToggler).display !== 'none') {
-              navbarToggler.click();
-            }
-          });
+    // Bootstrap 由 CDN 載入，等它就緒後再啟用 ScrollSpy
+    let timer;
+    const init = () => {
+      if (!window.bootstrap) {
+        timer = setTimeout(init, 100);
+        return;
+      }
+      try {
+        new window.bootstrap.ScrollSpy(document.body, {
+          target: '#sideNav',
+          rootMargin: '0px 0px -40%'
         });
-      };
-
-      // 平滑滾動功能
-      const initSmoothScroll = () => {
-        const scrollTriggers = document.querySelectorAll('.js-scroll-trigger');
-        scrollTriggers.forEach(trigger => {
-          trigger.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = trigger.getAttribute('href');
-            if (targetId === '#page-top') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-              const targetElement = document.querySelector(targetId);
-              if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 54; // 考慮固定導航欄高度
-                window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-              }
-            }
-          });
-        });
-      };
-
-      initScrollSpy();
-      initNavbarCollapse();
-      initSmoothScroll();
-    };
-
-    // 檢查 Bootstrap 是否已載入
-    const checkBootstrap = () => {
-      if (window.bootstrap) {
-        initializeBootstrap();
-      } else {
-        setTimeout(checkBootstrap, 100);
+      } catch (error) {
+        console.log('ScrollSpy initialization failed:', error);
       }
     };
+    init();
 
-    checkBootstrap();
-  }, []);
+    // 平滑捲動 + 手機版點選後自動收合選單
+    const onClick = (e) => {
+      const trigger = e.target.closest('a.js-scroll-trigger, #sideNav .nav-link');
+      const href = trigger && trigger.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = href === '#page-top' ? document.body : document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+      const toggler = document.querySelector('.navbar-toggler');
+      const menu = document.getElementById('navbarResponsive');
+      if (toggler && menu && menu.classList.contains('show') && getComputedStyle(toggler).display !== 'none') {
+        toggler.click();
+      }
+    };
+    document.addEventListener('click', onClick);
 
-  useEffect(() => {
-    // 設置 body id
-    document.body.id = 'page-top';
-    
     return () => {
-      document.body.id = '';
+      clearTimeout(timer);
+      document.removeEventListener('click', onClick);
     };
   }, []);
 
   return (
     <div>
-      <Navigation 
-        personal={resumeData.personal} 
-        navigation={resumeData.navigation} 
-      />
-      
+      <Navigation personal={resumeData.personal} navigation={resumeData.navigation} stats={stats} />
+
       <div className="container-fluid p-0">
         <About personal={resumeData.personal} news={resumeData.news} />
         <hr className="m-0" />
-        
-        <Experience experience={resumeData.experience} />
+        <Publications />
         <hr className="m-0" />
-        
+        <Experience id="research" title="Research Experience" items={resumeData.research} />
+        <hr className="m-0" />
+        <Experience id="industry" title="Industry Experience" items={resumeData.industry} />
+        <hr className="m-0" />
         <Education education={resumeData.education} />
         <hr className="m-0" />
-        
-        <Publications publications={resumeData.publications} />
+        <Service teaching={resumeData.teaching} reviewerService={resumeData.reviewerService} />
         <hr className="m-0" />
-
-        <ReviewerService reviewerService={resumeData.reviewerService} />
+        <Awards honors={resumeData.honors} hobbies={resumeData.personal.hobbies} />
         <hr className="m-0" />
-        
-        <Awards awards={resumeData.awards} />
-        <hr className="m-0" />
-        
+        <Contact personal={resumeData.personal} stats={stats} />
       </div>
     </div>
   );

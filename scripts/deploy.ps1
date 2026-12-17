@@ -32,6 +32,14 @@ function Run-Step {
   & $Command
 }
 
+Run-Step "Fetching latest Google Scholar data (non-fatal)" {
+  python scripts/fetch_scholar.py
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host "Scholar fetch failed; using existing src/data/scholar.json" -ForegroundColor Yellow
+    $global:LASTEXITCODE = 0
+  }
+}
+
 Run-Step "Building production bundle" {
   npm run build
 }

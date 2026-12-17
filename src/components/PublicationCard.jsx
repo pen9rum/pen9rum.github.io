@@ -1,121 +1,61 @@
 import React from 'react';
+import { highlightAuthor } from '../data/publications';
 
-const PublicationCard = ({ publication }) => {
-  const titleStyle = {
-    fontWeight: 600,
-    color: '#212529',
-    lineHeight: 1.4
-  };
+// 左側會議標籤：正式錄取顯示簡短會議名（COLM 2026），否則 arXiv / Manuscript
+const venueTag = (p) => {
+  if (p.status === 'Accepted' || p.status === 'Published') {
+    const m = (p.venue || '').match(/\b([A-Z][A-Za-z-]*[A-Z][A-Za-z-]* \d{4})\b/);
+    return m ? m[1] : (p.venue || '').split(/[(,·]/)[0].trim();
+  }
+  return p.status === 'Manuscript' ? 'Manuscript' : 'arXiv';
+};
 
-  const venueStyle = {
-    fontSize: '0.9rem',
-    fontStyle: 'italic'
-  };
+const LINKS = [
+  { key: 'pdf', label: 'Paper', icon: 'far fa-file-alt' },
+  { key: 'code', label: 'Code', icon: 'fab fa-github' },
+  { key: 'promptfoo', label: 'Promptfoo', icon: 'fas fa-shield-alt' },
+  { key: 'video', label: 'Video', icon: 'fas fa-video' },
+  { key: 'scholar', label: 'Scholar', icon: 'fab fa-google-scholar' }
+];
 
-  const badgeStyle = {
-    fontSize: '0.75rem'
-  };
+const PublicationCard = ({ publication: p }) => {
+  const accepted = p.status === 'Accepted' || p.status === 'Published';
+  const mainLink = p.links && (p.links.pdf || p.links.scholar);
+  const links = LINKS.filter((l) => p.links && p.links[l.key]);
 
   return (
-    <div
-      id={publication.id}
-      className="profile-card publication-card mb-4"
-    >
-      <div className="row g-4 align-items-stretch">
-        <div className="col-md-3 col-sm-4">
-          <div className="profile-card-media publication-media">
-            <img
-              src={publication.image}
-              alt={publication.title}
-            />
-          </div>
-        </div>
+    <article id={p.id} className="pub-item">
+      <div className={`pub-venue ${accepted ? 'is-accepted' : ''}`}>{venueTag(p)}</div>
 
-        <div className="col-md-9 col-sm-8">
-          <h5 className="mb-2" style={titleStyle}>{publication.title}</h5>
-
-          <p className="mb-2" style={venueStyle}>
-            In <span className="text-primary">{publication.venue}</span>
-          </p>
-
-          {publication.status && (
-            <span
-              className={`badge ${
-                publication.status === 'Accepted'
-                  ? 'bg-success'
-                  : publication.status === 'Preprint'
-                    ? 'bg-info text-dark'
-                    : 'bg-warning'
-              } mb-2`}
-              style={badgeStyle}
-            >
-              {publication.status}
-            </span>
+      <div className="pub-body">
+        <h5 className="pub-title">
+          {mainLink ? (
+            <a href={mainLink} target="_blank" rel="noopener noreferrer">{p.title}</a>
+          ) : (
+            p.title
           )}
+          {p.isNew && <span className="pub-new">New</span>}
+        </h5>
 
-          {publication.links && (
-            <div className="publication-links mt-2">
-              {publication.links.pdf && (
-                <a
-                  href={publication.links.pdf}
-                  className="btn btn-sm btn-outline-primary me-2 mb-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fas fa-file-pdf me-1"></i> PDF
-                </a>
-              )}
+        {p.authors && (
+          <p className="pub-authors" dangerouslySetInnerHTML={{ __html: highlightAuthor(p.authors) }} />
+        )}
 
-              {publication.links.code && (
-                <a
-                  href={publication.links.code}
-                  className="btn btn-sm btn-outline-secondary me-2 mb-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fab fa-github me-1"></i> Code
-                </a>
-              )}
+        {accepted && p.venue && <p className="pub-venue-full">{p.venue}</p>}
 
-              {publication.links.abstract && (
-                <a
-                  href={publication.links.abstract}
-                  className="btn btn-sm btn-outline-info me-2 mb-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fas fa-align-left me-1"></i> Abstract
-                </a>
-              )}
-
-              {publication.links.video && (
-                <a
-                  href={publication.links.video}
-                  className="btn btn-sm btn-outline-danger me-2 mb-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fas fa-video me-1"></i> Video
-                </a>
-              )}
-
-              {/* Promptfoo */}
-              {publication.links.promptfoo && (
-                <a
-                  href={publication.links.promptfoo}
-                  className="btn btn-sm btn-outline-dark me-2 mb-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="View in Promptfoo LM Security Database"
-                >
-                  <i className="fas fa-shield-alt me-1"></i> Promptfoo
-                </a>
-              )}
-            </div>
+        <div className="pub-meta">
+          {p.role && <span className="pub-chip pub-chip-role">{p.role}</span>}
+          {typeof p.citations === 'number' && p.citations > 0 && (
+            <span className="pub-chip">Cited by {p.citations}</span>
           )}
+          {links.map((l) => (
+            <a key={l.key} className="pub-link" href={p.links[l.key]} target="_blank" rel="noopener noreferrer">
+              <i className={`${l.icon} me-1`}></i>{l.label}
+            </a>
+          ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

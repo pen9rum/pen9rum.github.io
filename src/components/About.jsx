@@ -1,66 +1,46 @@
 import React from 'react';
+import BookingButton from './BookingButton';
+import { Entry, EntryList } from './Entry';
 
-const About = ({ personal, news }) => {
-  return (
-    <section className="resume-section" id="about">
-      <div className="resume-section-content">
-        <h1 className="mb-0">
-          {personal.firstName}{' '}
-          <span className="text-primary">{personal.lastName}</span>
-        </h1>
+const About = ({ personal, news }) => (
+  <section className="resume-section" id="about">
+    <div className="resume-section-content">
+      <h1 className="mb-0">
+        {personal.firstName} <span className="text-primary">{personal.lastName}</span>
+      </h1>
+      <div className="subheading mb-2">{personal.tagline}</div>
+      <div className="about-contact mb-4">
+        <span><i className="fas fa-map-marker-alt me-1"></i>{personal.address}</span>
+        <a href={`mailto:${personal.email}`}><i className="far fa-envelope me-1"></i>{personal.email}</a>
+      </div>
 
-        <div className="subheading mb-5">
-          {personal.address} · {personal.phone && `${personal.phone} · `}
-          <a href={`mailto:${personal.email}`}>{personal.email}</a>
-        </div>
+      <p className="about-bio" dangerouslySetInnerHTML={{ __html: personal.description }} />
 
-        {/* ✅ 讓 description 內的 <a> 生效 */}
-        <p
-          className="lead mb-5"
-          dangerouslySetInnerHTML={{
-            __html: personal.description.replace(/\n/g, '<br/>'),
-          }}
-        />
-
-        {/* News Section */}
-        {news && news.length > 0 && (
-          <div className="mb-5">
-            <h2 className="mb-3">News</h2>
-            <ul className="fa-ul mb-0">
-              {news.map((item, index) => (
-                <li key={index} className="mb-2">
-                  <span className="fa-li">
-                    <i className="fas fa-newspaper text-primary"></i>
-                  </span>
-                  {/* ✅ 用 dangerouslySetInnerHTML 渲染 HTML，避免 raw text */}
-                  <span
-                    dangerouslySetInnerHTML={{
-                      __html: `<strong>[${item.date}]</strong> ${item.content}`,
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Social Links */}
-        <div className="social-icons">
-          {personal.socialLinks.map((link, index) => (
-            <a
-              key={index}
-              className="social-icon"
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className={link.icon}></i>
+      <div className="about-actions">
+        <BookingButton className="btn btn-primary" />
+        <div className="about-links">
+          {personal.socialLinks.map((link) => (
+            <a key={link.platform} href={link.url} target="_blank" rel="noopener noreferrer" title={link.platform}>
+              <i className={`${link.icon} me-1`}></i>{link.platform}
             </a>
           ))}
         </div>
       </div>
-    </section>
-  );
-};
+
+      {news && news.length > 0 && (
+        <>
+          <h3 className="subsection-title">News</h3>
+          <EntryList>
+            {news.map((item, i) => (
+              <Entry key={i} tag={item.date}>
+                <p className="entry-text" dangerouslySetInnerHTML={{ __html: item.content }} />
+              </Entry>
+            ))}
+          </EntryList>
+        </>
+      )}
+    </div>
+  </section>
+);
 
 export default About;

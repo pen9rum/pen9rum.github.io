@@ -1,0 +1,167 @@
+{
+  "user": "NzBilksAAAAJ",
+  "profileUrl": "https://scholar.google.com/citations?user=NzBilksAAAAJ&hl=en",
+  "updatedAt": "2026-12-17T02:25:48Z",
+  "metrics": {
+    "citations": 63,
+    "citationsRecent": 63,
+    "hIndex": 3,
+    "hIndexRecent": 3,
+    "i10Index": 1,
+    "i10IndexRecent": 1
+  },
+  "publications": [
+    {
+      "title": "The Last Mile to the Real World: Agent-Native Primitives as Reusable Building Blocks for Solving Real-World Tasks",
+      "authors": "H Jin, P Kuang, X Yuan, L Fu, J Wang, X Yu, Y Yu, D Wu, R Li, C Su, ...",
+      "venue": "arXiv preprint arXiv:2611.07461",
+      "year": 2026,
+      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:roLk4NBRz8UC",
+      "arxiv": "https://arxiv.org/abs/2611.07461",
+      "firstSeen": null
+    },
+    {
+      "title": "Can the Library Speak? Self-Advertised Method Selection for Formal Proving",
+      "authors": "X Yuan, S Wang, Y Wang, H Jin, P Kuang, J Wang, L Yu, H Wang",
+      "venue": "arXiv preprint arXiv:2610.09401",
+      "year": 2026,
+      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:_FxGoFyzp5QC",
+      "arxiv": "https://arxiv.org/abs/2610.09401",
+      "firstSeen": null
+    },
+    {
+      "title": "Large-scale repository engineering via agent-native reusable code primitives",
+      "authors": "H Jin, P Kuang, X Yu, J Wang, D Wu, H Wang",
+      "venue": "arXiv preprint arXiv:2610.09079",
+      "year": 2026,
+      "citations": 2,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:ufrVoPGSRksC",
+      "arxiv": "https://arxiv.org/abs/2610.09079",
+      "firstSeen": null
+    },
+    {
+      "title": "Do LLMs Understand Sequential Structure? A Controlled Study of Inference and Generation",
+      "authors": "J Wang, Z Wang, TY Liu, HL Hsu, YC Lai, T Ma",
+      "venue": "arXiv preprint arXiv:2610.04977",
+      "year": 2026,
+      "citations": 1,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:WF5omc3nYNoC",
+      "arxiv": "https://arxiv.org/abs/2610.04977",
+      "firstSeen": null
+    },
+    {
+      "title": "Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives",
+      "authors": "P Kuang, H Jin, D Wu, F Deng, X Yuan, J Wang, H Wang",
+      "venue": "arXiv preprint arXiv:2609.38912",
+      "year": 2026,
+      "citations": 1,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:eQOLeE2rZwMC",
+      "arxiv": "https://arxiv.org/abs/2609.38912",
+      "firstSeen": null
+    },
+    {
+      "title": "ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces",
+      "authors": "J Wang, H Jin, X Yuan, P Kuang, H Wang",
+      "venue": "arXiv preprint arXiv:2609.33326",
+      "year": 2026,
+      "citations": 1,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:YsMSGLbcyi4C",
+      "arxiv": "https://arxiv.org/abs/2609.33326",
+      "firstSeen": null
+    },
+    {
+      "title": "When Successful Knowledge Graph Edits Displace Correct Answers: Rank-Level Locality beyond Parameter Support",
+      "authors": "YC Lai, J Wang, HL Hsu, LC Chi, YW Teng, HH Huang",
+      "venue": "arXiv preprint arXiv:2609.12116",
+      "year": 2026,
+      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:W7OEmFMy1HYC",
+      "arxiv": "https://arxiv.org/abs/2609.12116",
+      "firstSeen": null
+    },
+    {
+      "title": "MANTA: Multi-Agent Network Topology Adaptation for Self-Evolving Multi-Agent Systems",
+      "authors": "M Huang*, J Wang*, YC Lai*, Z Zhang, C Cardie, HH Huang",
+      "venue": "arXiv preprint arXiv:2607.28527",
+      "year": 2026,
+      "citations": 3,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:Tyk-4Ss8FVUC",
+      "arxiv": "https://arxiv.org/abs/2607.28527",
+      "firstSeen": null
+    },
+    {
+      "title": "OTTER: A Red-Teaming System for Toxicity-Evading Jailbreak Prompt Optimization",
+      "authors": "J Wang, HL Hsu, YC Lai, NC Chen, F Yu",
+      "venue": "arXiv preprint arXiv:2606.21077",
+      "year": 2026,
+      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:Y0pCki6q_DkC",
+      "arxiv": "https://arxiv.org/abs/2606.21077",
+      "firstSeen": null
+    },
+    {
+      "title": "MedAction: Towards Active Multi-turn Clinical Diagnostic LLMs",
+      "authors": "HL Hsu, Z Wang, D Zhang, NC Chen, J Wang, JE Ding, CH Hsu, G Wang, ...",
+      "venue": "Third Conference on Language Modeling (COLM 2026)",
+      "year": 2026,
+      "citations": 3,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:Se3iqnhoufwC",
+      "arxiv": "https://arxiv.org/abs/2605.07305",
+      "firstSeen": null
+    },
+    {
+      "title": "Aging Decline in Basketball Career Trend Prediction Based on Machine Learning and LSTM Model",
+      "authors": "Y Yao, J Wang, Y Lai, LC Chen",
+      "venue": "arXiv preprint arXiv:2509.25858",
+      "year": 2025,
+      "citations": 2,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:qjMakFHDy7sC",
+      "arxiv": "https://arxiv.org/abs/2509.25858",
+      "firstSeen": null
+    },
+    {
+      "title": "DeRAG: Black-box adversarial attacks on multiple retrieval-augmented generation applications via prompt injection",
+      "authors": "J Wang, F Yu",
+      "venue": "arXiv preprint arXiv:2507.15042",
+      "year": 2025,
+      "citations": 4,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:9yKSN-GCB0IC",
+      "arxiv": "https://arxiv.org/abs/2507.15042",
+      "firstSeen": null
+    },
+    {
+      "title": "DAT: Dynamic alpha tuning for hybrid retrieval in retrieval-augmented generation",
+      "authors": "HL Hsu, J Wang, J Tzeng",
+      "venue": "arXiv preprint arXiv:2503.23013",
+      "year": 2025,
+      "citations": 45,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:LkGwnXOMwfcC",
+      "arxiv": "https://arxiv.org/abs/2503.23013",
+      "firstSeen": null
+    },
+    {
+      "title": "Observer, Not Player: Simulating Theory of Mind in Large Language Models through Game Observation",
+      "authors": "J Wang, TY Liu",
+      "venue": "First Workshop on Foundations of Reasoning in Language Models",
+      "year": 2025,
+      "citations": 1,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:UeHWp8X0CEIC",
+      "arxiv": null,
+      "firstSeen": null,
+      "arxivChecked": true
+    },
+    {
+      "title": "Social Temperature: Real-Time Social Activity Monitoring Based on Deep Learning Methods",
+      "authors": "K Chu, JQ Chen, J Wang, TY Su, JY Chiang, JW Huang, AT Chou, ...",
+      "venue": "2024 International Computer Symposium (ICS), 230-235",
+      "year": 2024,
+      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:u-x6o8ySG0sC",
+      "arxiv": null,
+      "firstSeen": null,
+      "arxivChecked": true
+    }
+  ]
+}

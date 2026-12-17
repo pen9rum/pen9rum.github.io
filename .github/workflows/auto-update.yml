@@ -1,0 +1,98 @@
+# 每天自動從 Google Scholar 抓最新論文與引用數，有變動就重新建置並部署網站。
+# 也可以在 GitHub → Actions → "Auto update site" 手動按 "Run workflow"。
+name: Auto update site
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 每天 UTC 18:00（台灣 02:00 / 美中 12:00 或 13:00）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  actions: write # 讓排程可以自己保持啟用
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # GitHub 會停用 60 天沒有 commit 的 repo 的排程。
+      # 1) 每次執行都透過 API 重新啟用自己
+      # 2) 若已 50 天沒有 commit，補一個空 commit 重置計時
+      - name: Keep schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/auto-update.yml/enable" || true
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "chore: keep scheduled updates alive"
+            git push
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Google Scholar
+        id: scholar
+        # Scholar 偶爾會擋 GitHub 的機器；失敗時保留舊資料，不影響網站
+        continue-on-error: true
+        run: python scripts/fetch_scholar.py
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/scholar.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build and copy to repository root
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          npm ci
+          npm run build
+          cp -r dist/. .
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/scholar.json index.html bundle.js bundle.js.LICENSE.txt sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore: auto-update Google Scholar data"
+          git push
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Report Scholar fetch failure
+        if: steps.scholar.outcome == 'failure'
+        run: echo "::warning::Google Scholar fetch failed this run; site kept previous data."

@@ -1,66 +1,95 @@
 import React, { useMemo, useState } from 'react';
 import PublicationCard from './PublicationCard';
+import { SectionHeader } from './Entry';
+import {
+  publications,
+  publicationCategories,
+  scholarMeta,
+  isSelected
+} from '../data/publications';
 
-const Publications = ({ publications }) => {
-  const categoryOrder = [
-    "LLM Reasoning & Agents",
-    "Security & Interpretability",
-    "Multimodal",
-    "AI Algorithms in Real-World Applications"
-  ];
+const ALL = 'All';
+const SELECTED = 'Selected';
 
-  const [activeCategory, setActiveCategory] = useState(categoryOrder[0]);
+const formatDate = (iso) =>
+  iso
+    ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+    : '—';
 
-  const availableCategories = useMemo(() => (
-    categoryOrder.filter((category) =>
-      publications.some((publication) => publication.category === category)
-    )
-  ), [publications]);
+const filterBy = (tab) => {
+  if (tab === ALL) return publications;
+  if (tab === SELECTED) return publications.filter(isSelected);
+  return publications.filter((p) => p.category === tab);
+};
 
-  const visiblePublications = publications.filter(
-    (publication) => publication.category === activeCategory
-  );
+// 依年份分組（新論文會自動出現在對應年份的最上方）
+const groupByYear = (list) => {
+  const groups = new Map();
+  list.forEach((p) => {
+    const y = p.year || 'Other';
+    if (!groups.has(y)) groups.set(y, []);
+    groups.get(y).push(p);
+  });
+  groups.forEach((items) => items.sort((a, b) => Number(b.isNew) - Number(a.isNew)));
+  return [...groups.entries()];
+};
 
-  const tabListStyle = {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '0.5rem',
-    marginBottom: '2rem'
-  };
+const Publications = () => {
+  const [active, setActive] = useState(ALL);
+  const tabs = [ALL, SELECTED, ...publicationCategories];
+  const groups = useMemo(() => groupByYear(filterBy(active)), [active]);
 
-  const buttonStyle = {
-    borderRadius: '0.4rem',
-    fontWeight: 600,
-    whiteSpace: 'normal',
-    textAlign: 'left'
-  };
+  const { metrics } = scholarMeta;
+  const accepted = publications.filter((p) => p.status === 'Accepted' || p.status === 'Published').length;
 
   return (
     <section className="resume-section" id="publications">
       <div className="resume-section-content">
-        <h2 className="mb-5">Publications</h2>
+        <SectionHeader
+          title="Publications"
+          aside={(
+            <a className="section-aside" href={scholarMeta.profileUrl} target="_blank" rel="noopener noreferrer">
+              <i className="fab fa-google-scholar me-1"></i>Google Scholar
+            </a>
+          )}
+        />
 
-        <div className="publication-category-tabs" style={tabListStyle}>
-          {availableCategories.map((category) => (
+        <div className="stat-line">
+          <div><strong>{metrics.citations ?? '—'}</strong><span>citations</span></div>
+          <div><strong>{metrics.hIndex ?? '—'}</strong><span>h-index</span></div>
+          <div><strong>{publications.length}</strong><span>papers</span></div>
+          <div><strong>{accepted}</strong><span>accepted</span></div>
+        </div>
+        <p className="sync-note">
+          Auto-synced from Google Scholar daily · last updated {formatDate(scholarMeta.updatedAt)}
+        </p>
+
+        <div className="pub-tabs" role="tablist">
+          {tabs.map((tab) => (
             <button
-              key={category}
+              key={tab}
               type="button"
-              className={`btn btn-sm ${
-                activeCategory === category ? 'btn-primary' : 'btn-outline-primary'
-              }`}
-              style={buttonStyle}
-              onClick={() => setActiveCategory(category)}
+              role="tab"
+              aria-selected={active === tab}
+              className={`pub-tab ${active === tab ? 'is-active' : ''}`}
+              onClick={() => setActive(tab)}
             >
-              {category}
+              {tab}
+              <span className="pub-tab-count">{filterBy(tab).length}</span>
             </button>
           ))}
         </div>
 
-        <div className="publications-list">
-          {visiblePublications.map((pub, index) => (
-            <PublicationCard key={`${activeCategory}-${index}`} publication={pub} />
-          ))}
-        </div>
+        {groups.map(([year, items]) => (
+          <div key={year} className="pub-year-group">
+            <div className="pub-year">{year}</div>
+            <div className="pub-list">
+              {items.map((p) => (
+                <PublicationCard key={p.title} publication={p} />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

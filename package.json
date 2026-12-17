@@ -1,25 +1,27 @@
 {
   "name": "react-resume",
   "version": "1.0.0",
-  "description": "React版本的個人履歷網站",
+  "description": "Jerry Wang personal academic website",
   "main": "index.js",
   "scripts": {
     "start": "webpack serve --mode development --open",
-    "build": "webpack --mode production",
+    "build": "webpack --mode production && node scripts/prerender.js",
     "dev": "webpack serve --mode development",
     "deploy": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1",
     "deploy:dry": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1 -NoCommit -NoPush",
-    "deploy:nopush": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1 -NoPush"
+    "deploy:nopush": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1 -NoPush",
+    "update:scholar": "python scripts/fetch_scholar.py"
   },
   "dependencies": {
+    "bootstrap": "^5.2.3",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "bootstrap": "^5.2.3"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@babel/core": "^7.22.0",
     "@babel/preset-env": "^7.22.0",
     "@babel/preset-react": "^7.22.0",
+    "@babel/register": "^7.29.17",
     "babel-loader": "^9.1.0",
     "css-loader": "^6.8.0",
     "html-webpack-plugin": "^5.5.0",
@@ -28,7 +30,11 @@
     "webpack-cli": "^5.1.0",
     "webpack-dev-server": "^4.15.0"
   },
-  "keywords": ["react", "resume", "portfolio"],
-  "author": "Your Name",
+  "keywords": [
+    "react",
+    "resume",
+    "portfolio"
+  ],
+  "author": "Jerry Wang",
   "license": "MIT"
 }

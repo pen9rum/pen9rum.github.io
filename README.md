@@ -46,6 +46,17 @@ powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Message "update res
 
 ---
 
+---
+
+## 🔄 Automatic updates & site features
+
+| Feature | Where | How it works |
+|---|---|---|
+| Publications & citations | `src/data/scholar.json` | `scripts/fetch_scholar.py` scrapes the Google Scholar profile. GitHub Actions (`.github/workflows/auto-update.yml`) runs it **daily**, rebuilds and redeploys only when something changed, and keeps its own schedule from being disabled. Run manually: `npm run update:scholar` (also runs automatically in `npm run deploy`). |
+| Categories / roles / venue | `src/data/publications.js` + `publicationExtras` in `src/data/resumeData.js` | New Scholar papers appear automatically (grouped by year, marked **New** for 45 days). Category and author position are inferred; only accepted papers show a venue, everything else shows arXiv. `publicationExtras` overrides (matched by title prefix). Papers not on Scholar yet go in `manualPublications`. |
+| Visit counter (觸擊率) | `src/utils/engagement.js` | Free [Abacus](https://abacus.jasoncameron.dev) counter: page views, unique visitors, booking-button click rate. Not counted on localhost. |
+| Collaboration booking | `booking` in `src/data/resumeData.js` | Paste your Google Calendar appointment-schedule link into `booking.url`. If empty, the button opens a pre-filled Google Calendar event inviting you. |
+
 ## 📁 Project Structure (Key Files)
 ```
 pen9rum.github.io/
