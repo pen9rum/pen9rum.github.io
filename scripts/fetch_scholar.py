@@ -129,6 +129,27 @@ def find_arxiv_by_title(title: str) -> str | None | bool:
     return None
 
 
+def fetch_abstracts(ids: list) -> dict:
+    """arXiv id -> abstract (one batched API call). Empty dict on a network error."""
+    if not ids:
+        return {}
+    try:
+        req = urllib.request.Request(
+            "https://export.arxiv.org/api/query?id_list=" + ",".join(ids) + f"&max_results={len(ids)}",
+            headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            xml = resp.read().decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for entry in re.findall(r"<entry>(.*?)</entry>", xml, flags=re.S):
+        i = re.search(r"<id>https?://arxiv.org/abs/([^<]+?)(v\d+)?</id>", entry)
+        a = re.search(r"<summary>(.*?)</summary>", entry, flags=re.S)
+        if i and a:
+            out[i.group(1)] = " ".join(html.unescape(a.group(1)).split())
+    return out
+
+
 def alphaxiv_citations(user: str, arxiv_urls: list) -> int | None:
     """The author's citation total on alphaXiv, found via the author list of
     one of their arXiv papers (matched by Google Scholar id). None if unknown."""
@@ -176,6 +197,22 @@ def main() -> int:
         p["arxiv"] = found or None
         if found is None:  # arXiv answered: not there. Do not ask again.
             p["arxivChecked"] = True
+
+    # Abstracts (used on the site to auto-tag topics). Fetched once per paper.
+    need = {}
+    for p in data["publications"]:
+        prev = known.get(norm(p["title"]), {})
+        if prev.get("abstract"):
+            p["abstract"] = prev["abstract"]
+            continue
+        m = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]+\.[0-9]+)", p.get("arxiv") or "")
+        if m:
+            need[m.group(1)] = p
+    if need:
+        time.sleep(3)
+        for aid, abstract in fetch_abstracts(list(need)).items():
+            if aid in need:
+                need[aid]["abstract"] = abstract
 
     ax = alphaxiv_citations(args.user, [p["arxiv"] for p in data["publications"] if p.get("arxiv")])
     if ax is None:  # alphaXiv unreachable: keep the last known value

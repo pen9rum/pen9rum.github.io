@@ -11878,3 +11878,56 @@ section.resume-section .resume-section-content {
 .news-toggle:hover { color: #9a4a2c; text-decoration: underline; }
 .news-toggle:focus-visible { outline: 2px solid #bd5d38; outline-offset: 2px; border-radius: 4px; }
 .news-toggle i { font-size: 0.75em; }
+
+/* Publication topic tags (one paper can have several; clicking filters) */
+.pub-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.1rem 0 0.45rem;
+}
+.pub-topic {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid #e3d6cb;
+  border-radius: 0.3rem;
+  background: #faf5f0;
+  color: #8a4a2e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.pub-topic:hover { border-color: #bd5d38; color: #bd5d38; }
+.pub-topic.is-active { background: #bd5d38; border-color: #bd5d38; color: #fff; }
+.pub-topic:focus-visible { outline: 2px solid #bd5d38; outline-offset: 2px; }
+
+/* Topic colors: --t-bg tint, --t-line border, --t-ink text / active fill */
+.topic-agents     { --t-bg: #e8f1fc; --t-line: #b9d4f5; --t-ink: #1a5bb0; }
+.topic-reasoning  { --t-bg: #efebfc; --t-line: #cfc4f5; --t-ink: #4b33b8; }
+.topic-ir-rag     { --t-bg: #e3f6f1; --t-line: #a8e2d4; --t-ink: #00735b; }
+.topic-knowledge  { --t-bg: #e6f3e8; --t-line: #b2dbb9; --t-ink: #146b22; }
+.topic-safety     { --t-bg: #fdecec; --t-line: #f5c0c0; --t-ink: #b4282a; }
+.topic-applied-ml { --t-bg: #fdf3dc; --t-line: #f0d69a; --t-ink: #855800; }
+.topic-other      { --t-bg: #f1f3f5; --t-line: #d7dce0; --t-ink: #495057; }
+
+.pub-topic[class*="topic-"] {
+  background: var(--t-bg);
+  border-color: var(--t-line);
+  color: var(--t-ink);
+}
+.pub-topic[class*="topic-"]:hover { border-color: var(--t-ink); color: var(--t-ink); }
+.pub-topic[class*="topic-"].is-active { background: var(--t-ink); border-color: var(--t-ink); color: #fff; }
+.pub-topic[class*="topic-"]:focus-visible { outline-color: var(--t-ink); }
+
+.pub-tab-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--t-ink);
+  vertical-align: 0.05em;
+}
+.pub-tab.is-active .pub-tab-dot { box-shadow: 0 0 0 2px #fff; }

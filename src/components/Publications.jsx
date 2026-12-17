@@ -3,9 +3,10 @@ import PublicationCard from './PublicationCard';
 import { SectionHeader } from './Entry';
 import {
   publications,
-  publicationCategories,
+  publicationTopics,
   scholarMeta,
-  isSelected
+  isSelected,
+  topicSlug
 } from '../data/publications';
 
 const ALL = 'All';
@@ -19,7 +20,7 @@ const formatDate = (iso) =>
 const filterBy = (tab) => {
   if (tab === ALL) return publications;
   if (tab === SELECTED) return publications.filter(isSelected);
-  return publications.filter((p) => p.category === tab);
+  return publications.filter((p) => p.topics.includes(tab));
 };
 
 // 依年份分組（新論文會自動出現在對應年份的最上方）
@@ -36,7 +37,7 @@ const groupByYear = (list) => {
 
 const Publications = () => {
   const [active, setActive] = useState(ALL);
-  const tabs = [ALL, SELECTED, ...publicationCategories];
+  const tabs = [ALL, SELECTED, ...publicationTopics];
   const groups = useMemo(() => groupByYear(filterBy(active)), [active]);
 
   const { metrics } = scholarMeta;
@@ -75,6 +76,9 @@ const Publications = () => {
               className={`pub-tab ${active === tab ? 'is-active' : ''}`}
               onClick={() => setActive(tab)}
             >
+              {publicationTopics.includes(tab) && (
+                <span className={`pub-tab-dot topic-${topicSlug(tab)}`} aria-hidden="true" />
+              )}
               {tab}
               <span className="pub-tab-count">{filterBy(tab).length}</span>
             </button>
@@ -86,7 +90,7 @@ const Publications = () => {
             <div className="pub-year">{year}</div>
             <div className="pub-list">
               {items.map((p) => (
-                <PublicationCard key={p.title} publication={p} />
+                <PublicationCard key={p.title} publication={p} activeTopic={active} onTopic={setActive} />
               ))}
             </div>
           </div>

@@ -284,12 +284,15 @@ If you are interested in collaborating, feel free to book a time below or reach 
     }
   ],
 
-  // 論文分類（顯示順序）
-  publicationCategories: [
-    "LLM Agents & Reasoning",
-    "Retrieval & Knowledge",
-    "Security & Trustworthy AI",
-    "Decision-Making & Applied ML"
+  // 論文主題標籤（顯示順序 = 篩選分頁順序）。一篇論文可以同時有多個標籤。
+  // 新論文會依標題比對 match 自動加上標籤；publicationExtras 的 topics 可手動指定（會取代自動結果）。
+  publicationTopics: [
+    { label: "Agents", match: /agent|harness|multi-agent/i },
+    { label: "Reasoning", match: /reason|theory of mind|proving|inference|sequential structure/i },
+    { label: "IR / RAG", match: /retriev|\brag\b|search|information spaces|evidence/i },
+    { label: "Knowledge", match: /knowledge/i },
+    { label: "Safety", match: /attack|jailbreak|red[- ]?team|adversarial|toxic|safety|prompt injection/i },
+    { label: "Applied ML", match: /basketball|lstm|monitoring|deep learning method/i }
   ],
 
   // Scholar 論文的補充資訊：match 為標題開頭（不分大小寫）
@@ -300,26 +303,26 @@ If you are interested in collaborating, feel free to book a time below or reach 
     {
       match: "ANTMAN",
       id: "antman",
-      category: "LLM Agents & Reasoning",
+      topics: ["Agents", "IR / RAG"],
       role: "First Author",
       featured: true
     },
     {
       match: "MANTA",
       id: "manta",
-      category: "LLM Agents & Reasoning",
+      topics: ["Agents"],
       role: "Co-First Author",
       featured: true
     },
     {
       match: "Do LLMs Understand Sequential Structure",
-      category: "LLM Agents & Reasoning",
+      topics: ["Reasoning"],
       role: "First Author",
       featured: true
     },
     {
       match: "MedAction",
-      category: "LLM Agents & Reasoning",
+      topics: ["Agents", "Reasoning"],
       role: "Co-author",
       status: "Accepted",
       venue: "COLM 2026",
@@ -328,19 +331,19 @@ If you are interested in collaborating, feel free to book a time below or reach 
     },
     {
       match: "Observer, Not Player",
-      category: "LLM Agents & Reasoning",
+      topics: ["Reasoning"],
       role: "First Author",
       status: "Accepted",
       venue: "NeurIPS 2025 Workshop on Foundations of Reasoning in Language Models",
       links: { pdf: "https://arxiv.org/abs/2512.19210" },
       featured: true
     },
-    { match: "The Last Mile to the Real World", category: "LLM Agents & Reasoning", role: "Co-author" },
-    { match: "Can the Library Speak", category: "LLM Agents & Reasoning", role: "Co-author" },
-    { match: "Large-scale repository engineering", category: "LLM Agents & Reasoning", role: "Co-author" },
+    { match: "The Last Mile to the Real World", topics: ["Agents"], role: "Co-author" },
+    { match: "Can the Library Speak", topics: ["Reasoning", "IR / RAG"], role: "Co-author" },
+    { match: "Large-scale repository engineering", topics: ["Agents"], role: "Co-author" },
     {
       match: "Composing Task-specific Agent Harnesses",
-      category: "LLM Agents & Reasoning",
+      topics: ["Agents"],
       role: "Co-author",
       status: "Accepted",
       venue: "ICLR 2027",
@@ -349,7 +352,7 @@ If you are interested in collaborating, feel free to book a time below or reach 
     },
     {
       match: "When Successful Knowledge Graph Edits",
-      category: "Retrieval & Knowledge",
+      topics: ["Knowledge", "Reasoning"],
       role: "Second Author",
       status: "Accepted",
       venue: "WI-IAT 2026 (Regular Paper)",
@@ -357,13 +360,13 @@ If you are interested in collaborating, feel free to book a time below or reach 
     },
     {
       match: "DAT: Dynamic alpha tuning",
-      category: "Retrieval & Knowledge",
+      topics: ["IR / RAG"],
       role: "Co-First Author",
       featured: true
     },
     {
       match: "DeRAG",
-      category: "Security & Trustworthy AI",
+      topics: ["Safety", "IR / RAG"],
       role: "First Author",
       status: "Accepted",
       venue: "IEEE QRS 2026 (Short Paper; as DEER) · KDD 2025 Workshop on Prompt Optimization",
@@ -375,19 +378,19 @@ If you are interested in collaborating, feel free to book a time below or reach 
     },
     {
       match: "OTTER",
-      category: "Security & Trustworthy AI",
+      topics: ["Safety"],
       role: "First Author",
     },
     {
       match: "Aging Decline in Basketball",
-      category: "Decision-Making & Applied ML",
+      topics: ["Applied ML"],
       role: "Second Author",
       status: "Accepted",
       venue: "TANet 2025",
     },
     {
       match: "Social Temperature",
-      category: "Decision-Making & Applied ML",
+      topics: ["Applied ML"],
       role: "Co-author",
       status: "Accepted",
       venue: "ICS 2024",
@@ -397,7 +400,7 @@ If you are interested in collaborating, feel free to book a time below or reach 
 
   // 尚未出現在 Google Scholar 上的論文（出現後會自動以 Scholar 版本為準，不會重複）
   // 不在 Google Scholar 上、但想手動列出的論文（目前沒有）。格式範例：
-  // { title: "...", authors: "Jerry Wang, et al.", year: 2027, category: "...",
+  // { title: "...", authors: "Jerry Wang, et al.", year: 2027, topics: ["Agents"],
   //   role: "First Author", status: "Accepted", venue: "ICLR 2027", links: { pdf: "..." } }
   manualPublications: [],
 

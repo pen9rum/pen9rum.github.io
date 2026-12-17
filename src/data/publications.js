@@ -3,7 +3,7 @@ import { resumeData } from './resumeData';
 
 const normalize = (s = '') => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-const FALLBACK_CATEGORY = 'Other Works';
+const FALLBACK_TOPIC = 'Other';
 
 const findExtra = (title) => {
   const t = normalize(title);
@@ -22,14 +22,22 @@ const venueAndStatus = (p, extra) => {
   return { status: 'Preprint', venue: 'arXiv' };
 };
 
-// 新論文自動分類（依標題關鍵字），publicationExtras 可覆寫
-const CATEGORY_RULES = [
-  ['Security & Trustworthy AI', /attack|jailbreak|red[- ]?team|adversarial|toxic|safety|robust|privacy/i],
-  ['Retrieval & Knowledge', /retriev|\brag\b|knowledge|evidence|search|wikipedia/i],
-  ['LLM Agents & Reasoning', /agent|llm|language model|reason|theory of mind|multi-agent|proving/i],
-  ['Decision-Making & Applied ML', /./]
-];
-const deriveCategory = (title) => CATEGORY_RULES.find(([, re]) => re.test(title))[0];
+// 主題標籤：一篇可有多個。extras.topics 手動指定，否則自動判斷：
+// 標題命中的標籤 + 摘要裡出現 3 次以上的標籤；都沒有時，放寬到摘要出現 2 次。
+const { publicationTopics: TOPICS } = resumeData;
+const hits = (re, text = '') => (text.match(new RegExp(re.source, 'gi')) || []).length;
+const deriveTopics = (title, abstract = '') => {
+  const fromTitle = TOPICS.filter((t) => hits(t.match, title) > 0);
+  const strong = TOPICS.filter((t) => hits(t.match, abstract) >= 3);
+  let found = [...new Set([...fromTitle, ...strong])];
+  if (!found.length) found = TOPICS.filter((t) => hits(t.match, abstract) >= 2);
+  return found.length ? found.map((t) => t.label) : [FALLBACK_TOPIC];
+};
+const orderTopics = (list) => {
+  const order = TOPICS.map((t) => t.label);
+  const rank = (x) => (order.includes(x) ? order.indexOf(x) : order.length);
+  return [...list].sort((a, b) => rank(a) - rank(b));
+};
 
 // 依作者順序自動判斷順位（共同第一作者無法從 Scholar 判斷，需在 extras 指定）
 const ME = /^(j\.? ?wang|jerry wang|wang, j\.?)\*?$/i;
@@ -51,7 +59,7 @@ const fromScholar = (scholar.publications || []).map((p) => {
   return {
     ...p,
     id: extra.id,
-    category: extra.category || deriveCategory(p.title),
+    topics: orderTopics(extra.topics || deriveTopics(p.title, p.abstract)),
     role: extra.role || deriveRole(p.authors),
     ...venueAndStatus(p, extra),
     featured: Boolean(extra.featured),
@@ -68,7 +76,13 @@ const fromScholar = (scholar.publications || []).map((p) => {
 const scholarTitles = new Set(fromScholar.map((p) => normalize(p.title)));
 const manual = resumeData.manualPublications
   .filter((p) => !scholarTitles.has(normalize(p.title)))
-  .map((p) => ({ ...p, citations: null, source: 'manual', links: p.links || {} }));
+  .map((p) => ({
+    ...p,
+    topics: orderTopics(p.topics || deriveTopics(p.title, p.abstract)),
+    citations: null,
+    source: 'manual',
+    links: p.links || {}
+  }));
 
 const statusRank = { Accepted: 0, Published: 0, 'Under Review': 1, Preprint: 2, Manuscript: 3 };
 
@@ -81,10 +95,14 @@ export const publications = [...fromScholar, ...manual].sort(
 // Selected：手動標 featured、第一/共同第一作者、或新論文 → 新論文自動出現
 export const isSelected = (p) => p.featured || p.isNew || /first/i.test(p.role || '');
 
-export const publicationCategories = [
-  ...resumeData.publicationCategories,
-  FALLBACK_CATEGORY
-].filter((c) => publications.some((p) => p.category === c));
+// 標籤顏色用的 CSS class 名稱："IR / RAG" → "ir-rag"
+export const topicSlug = (t = '') => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// 篩選分頁：有論文的主題才顯示
+export const publicationTopics = [
+  ...TOPICS.map((t) => t.label),
+  FALLBACK_TOPIC
+].filter((t) => publications.some((p) => p.topics.includes(t)));
 
 export const scholarMeta = {
   metrics: scholar.metrics || {},

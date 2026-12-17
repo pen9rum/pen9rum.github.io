@@ -1,5 +1,5 @@
 import React from 'react';
-import { highlightAuthor } from '../data/publications';
+import { highlightAuthor, topicSlug } from '../data/publications';
 
 // 左側會議標籤：正式錄取顯示簡短會議名（COLM 2026），否則 arXiv / Manuscript
 const venueTag = (p) => {
@@ -18,7 +18,7 @@ const LINKS = [
   { key: 'scholar', label: 'Scholar', icon: 'fab fa-google-scholar' }
 ];
 
-const PublicationCard = ({ publication: p }) => {
+const PublicationCard = ({ publication: p, activeTopic, onTopic }) => {
   const accepted = p.status === 'Accepted' || p.status === 'Published';
   const mainLink = p.links && (p.links.pdf || p.links.scholar);
   const links = LINKS.filter((l) => p.links && p.links[l.key]);
@@ -36,6 +36,22 @@ const PublicationCard = ({ publication: p }) => {
           )}
           {p.isNew && <span className="pub-new">New</span>}
         </h5>
+
+        {p.topics && p.topics.length > 0 && (
+          <div className="pub-topics">
+            {p.topics.map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={`pub-topic topic-${topicSlug(t)} ${activeTopic === t ? 'is-active' : ''}`}
+                onClick={() => onTopic && onTopic(t)}
+                title={`Show all ${t} papers`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        )}
 
         {p.authors && (
           <p className="pub-authors" dangerouslySetInnerHTML={{ __html: highlightAuthor(p.authors) }} />
