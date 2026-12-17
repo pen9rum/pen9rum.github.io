@@ -8,9 +8,17 @@ import { resumeData } from '../data/resumeData';
 // 本機開發（localhost）使用獨立的 -dev 計數空間。
 
 const { analytics } = resumeData;
+// 本機開發、或直接用 file:// 打開建置檔案時，都算本機
 const isLocal = () =>
   typeof window !== 'undefined' &&
-  /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+  (window.location.protocol === 'file:' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname));
+
+// 搜尋引擎爬蟲、預覽機器人、自動化/無頭瀏覽器：只讀數字，不計數
+const BOT_UA = /bot|crawl|spider|slurp|google-inspectiontool|googleother|lighthouse|headless|phantomjs|facebookexternalhit|embedly|preview|bingpreview|yandex|baidu|duckduck|semrush|ahrefs/i;
+const isBot = () =>
+  typeof navigator !== 'undefined' &&
+  (navigator.webdriver === true || BOT_UA.test(navigator.userAgent || ''));
 
 // 本機開發改用獨立的 -dev 計數空間，可以測試計數，又不會灌到正式網站的數字
 const namespace = () => (isLocal() ? `${analytics.namespace}-dev` : analytics.namespace);
@@ -44,7 +52,7 @@ const getStore = (name) => {
 // 回傳 [數值, 這次是否有 +1]
 const countOnce = async (storeName, flag, key) => {
   const s = getStore(storeName);
-  if (!s || s.getItem(flag)) return [await request('get', key), false];
+  if (isBot() || !s || s.getItem(flag)) return [await request('get', key), false];
   try {
     s.setItem(flag, '1');
   } catch {
@@ -120,7 +128,7 @@ export const useDailyViews = (days, active) => {
 };
 
 export const trackBookingClick = () => {
-  if (analytics.enabled) request('hit', 'booking-clicks');
+  if (analytics.enabled && !isBot()) request('hit', 'booking-clicks');
 };
 
 // ---------- Google Calendar 預約連結 ----------
