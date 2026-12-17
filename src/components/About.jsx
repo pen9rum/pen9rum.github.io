@@ -1,10 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import BookingButton from './BookingButton';
 import { Entry, EntryList } from './Entry';
 import { scholarMeta } from '../data/publications';
 
+// 新聞顯示規則：只列出 18 個月內的（pinned: true 的永遠保留），
+// 預設顯示最新 NEWS_SHOWN 則，其餘收在「Show all news」後面。
+const NEWS_SHOWN = 5;
+const NEWS_MAX_AGE_MONTHS = 18;
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+// "Oct. 2026" → 2026/10；只有年份 "2026" 時當作該年年底，避免太早被隱藏
+const newsDate = (label) => {
+  const year = Number((label.match(/\d{4}/) || [])[0]);
+  if (!year) return null;
+  const m = MONTHS.indexOf(label.trim().slice(0, 3).toLowerCase());
+  return new Date(year, m >= 0 ? m : 11, 1);
+};
+
+const visibleNews = (news) => {
+  const cutoff = new Date();
+  cutoff.setMonth(cutoff.getMonth() - NEWS_MAX_AGE_MONTHS);
+  return news.filter((n) => {
+    const d = newsDate(n.date);
+    return n.pinned || !d || d >= cutoff;
+  });
+};
+
 const About = ({ personal, news }) => {
   const { metrics } = scholarMeta;
+  const [showAllNews, setShowAllNews] = useState(false);
+  const recentNews = visibleNews(news || []);
+  const shownNews = showAllNews ? recentNews : recentNews.slice(0, NEWS_SHOWN);
 
   return (
     <section className="resume-section" id="about">
@@ -59,16 +85,27 @@ const About = ({ personal, news }) => {
           </aside>
         </div>
 
-        {news && news.length > 0 && (
+        {recentNews.length > 0 && (
           <>
             <h3 className="subsection-title">News</h3>
             <EntryList>
-              {news.map((item, i) => (
+              {shownNews.map((item, i) => (
                 <Entry key={i} tag={item.date}>
                   <p className="entry-text" dangerouslySetInnerHTML={{ __html: item.content }} />
                 </Entry>
               ))}
             </EntryList>
+            {recentNews.length > NEWS_SHOWN && (
+              <button
+                type="button"
+                className="news-toggle"
+                aria-expanded={showAllNews}
+                onClick={() => setShowAllNews((v) => !v)}
+              >
+                {showAllNews ? 'Show less' : `Show all news (${recentNews.length})`}
+                <i className={`fas fa-chevron-${showAllNews ? 'up' : 'down'} ms-2`}></i>
+              </button>
+            )}
           </>
         )}
       </div>

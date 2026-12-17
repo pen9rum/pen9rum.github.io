@@ -11864,3 +11864,18 @@ section.resume-section .resume-section-content {
 .vc-tip strong { font-size: 0.95rem; }
 .vc-tip span { color: #ced4da; }
 
+/* News: "Show all news" toggle */
+.news-toggle {
+  margin-top: 0.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: #bd5d38;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.news-toggle:hover { color: #9a4a2c; text-decoration: underline; }
+.news-toggle:focus-visible { outline: 2px solid #bd5d38; outline-offset: 2px; border-radius: 4px; }
+.news-toggle i { font-size: 0.75em; }
+

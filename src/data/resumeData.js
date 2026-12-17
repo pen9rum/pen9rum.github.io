@@ -59,6 +59,8 @@ If you are interested in collaborating, feel free to book a time below or reach 
   },
 
   // 最新消息
+  // 最新的寫在最上面。網站只顯示 18 個月內的新聞（最新 5 則，其餘可展開）；
+  // 想永遠保留的加上 pinned: true。
   news: [
     {
       date: "Dec. 2026",
@@ -394,27 +396,10 @@ If you are interested in collaborating, feel free to book a time below or reach 
   ],
 
   // 尚未出現在 Google Scholar 上的論文（出現後會自動以 Scholar 版本為準，不會重複）
-  manualPublications: [
-    {
-      title: "Terra Stochastic AlphaZero: Decision-Centric Planning in Stochastic Games",
-      authors: "Jerry Wang, Ti-Rong Wu, et al.",
-      year: 2026,
-      category: "Decision-Making & Applied ML",
-      role: "First Author",
-      status: "Manuscript",
-      venue: "Manuscript",
-      featured: true
-    },
-    {
-      title: "ChronoHop: Multi-Step Evidence Retrieval across Wikipedia Pages and Revisions",
-      authors: "Jerry Wang, et al.",
-      year: 2026,
-      category: "Retrieval & Knowledge",
-      role: "Co-First Author",
-      status: "Manuscript",
-      venue: "Manuscript"
-    }
-  ],
+  // 不在 Google Scholar 上、但想手動列出的論文（目前沒有）。格式範例：
+  // { title: "...", authors: "Jerry Wang, et al.", year: 2027, category: "...",
+  //   role: "First Author", status: "Accepted", venue: "ICLR 2027", links: { pdf: "..." } }
+  manualPublications: [],
 
   // 導航選單
   navigation: [
