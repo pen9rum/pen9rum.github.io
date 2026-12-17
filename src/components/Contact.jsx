@@ -1,5 +1,6 @@
 import React from 'react';
 import BookingButton from './BookingButton';
+import ViewsChart from './ViewsChart';
 import { SectionHeader } from './Entry';
 import { formatCount } from '../utils/engagement';
 
@@ -32,6 +33,7 @@ const Contact = ({ personal, stats }) => (
         <div><strong>{ratio(stats.views, stats.visitors)}</strong><span>views / visitor</span></div>
         <div><strong>{ratio(stats.bookingClicks, stats.visitors, true)}</strong><span>booking click rate</span></div>
       </div>
+      <ViewsChart />
     </div>
   </section>
 );

@@ -41,16 +41,20 @@ const getStore = (name) => {
   }
 };
 
-const countOnce = (storeName, flag, key) => {
+// 回傳 [數值, 這次是否有 +1]
+const countOnce = async (storeName, flag, key) => {
   const s = getStore(storeName);
-  if (!s || s.getItem(flag)) return request('get', key);
+  if (!s || s.getItem(flag)) return [await request('get', key), false];
   try {
     s.setItem(flag, '1');
   } catch {
     // 寫入失敗仍計一次
   }
-  return request('hit', key);
+  return [await request('hit', key), true];
 };
+
+// 每日瀏覽數：另外記在 views-YYYYMMDD（UTC 日期）這種 key，給折線圖用
+const dayKey = (d) => `views-${d.toISOString().slice(0, 10).replace(/-/g, '')}`;
 
 export const useVisitStats = () => {
   const [stats, setStats] = useState({ views: null, visitors: null, bookingClicks: null, loading: true });
@@ -62,7 +66,8 @@ export const useVisitStats = () => {
       countOnce('sessionStorage', 'jw_viewed', 'views'),
       countOnce('localStorage', 'jw_visitor', 'visitors'),
       request('get', 'booking-clicks')
-    ]).then(([views, visitors, bookingClicks]) => {
+    ]).then(([[views, viewHit], [visitors], bookingClicks]) => {
+      if (viewHit) request('hit', dayKey(new Date()));
       if (alive) setStats({ views, visitors, bookingClicks, loading: false });
     });
     return () => {
@@ -71,6 +76,47 @@ export const useVisitStats = () => {
   }, []);
 
   return stats;
+};
+
+// 最近 days 天的每日瀏覽數（由舊到新）。active 為 true 時才發請求
+// （Abacus 限制每 IP 每 10 秒 30 次，所以只抓 14 天、等區塊快進畫面才抓）。
+export const useDailyViews = (days, active) => {
+  const [series, setSeries] = useState(null);
+
+  useEffect(() => {
+    if (!analytics.enabled || !active || series) return;
+    let alive = true;
+    const today = new Date();
+    const dates = Array.from({ length: days }, (_, i) => {
+      const d = new Date(today);
+      d.setUTCDate(d.getUTCDate() - (days - 1 - i));
+      return d;
+    });
+    // 稍等一下，讓今天這次瀏覽先記進去
+    const t = setTimeout(() => {
+      const getAll = (keys) => Promise.all(keys.map((d) => request('get', dayKey(d))));
+      getAll(dates)
+        .then(async (values) => {
+          // 被限流（null）的天數，隔幾秒重抓一次
+          const idx = values.map((v, i) => (v == null ? i : -1)).filter((i) => i >= 0);
+          if (!idx.length) return values;
+          await new Promise((r) => setTimeout(r, 4000));
+          const again = await getAll(idx.map((i) => dates[i]));
+          const out = [...values];
+          idx.forEach((i, k) => { out[i] = again[k]; });
+          return out;
+        })
+        .then((values) => {
+          if (alive) setSeries(dates.map((date, i) => ({ date, value: values[i] })));
+        });
+    }, 800);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
+  }, [days, active, series]);
+
+  return series;
 };
 
 export const trackBookingClick = () => {
