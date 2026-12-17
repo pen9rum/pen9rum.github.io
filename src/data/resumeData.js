@@ -26,7 +26,6 @@ export const resumeData = {
     description: `I am an M.S. student in Computer Science (thesis track) at the ${link("https://siebelschool.illinois.edu/academics/graduate/ms-program", "University of Illinois Urbana-Champaign (UIUC)")}. I received my B.S. from National Chengchi University, with a double major in Information Management and Artificial Intelligence Applications.<br/><br/>
 I study adaptive, self-improving, and trustworthy LLM agents, focusing on how they seek information, learn from experience, and evolve their collaboration structures. My research examines how agents identify knowledge gaps, organize and reuse acquired knowledge, and improve their capabilities through interaction and feedback. I aim to develop continuously learning multi-agent systems that improve their capabilities without compromising reliability or safety.<br/><br/>
 If you are interested in collaborating, feel free to book a time below or reach out by email!`,
-    hobbies: ["Go (six-dan)", "Poker", "Othello", "Quantitative Trading", "Rap & Music Composition"],
     socialLinks: [
       { platform: "Email", url: "mailto:jerryw10@illinois.edu", icon: "fas fa-envelope" },
       { platform: "Google Scholar", url: "https://scholar.google.com/citations?user=NzBilksAAAAJ&hl=en", icon: "fab fa-google-scholar" },
@@ -230,14 +229,6 @@ If you are interested in collaborating, feel free to book a time below or reach 
         "<strong>2nd Place</strong>, Amazon Generative AI Applications Hackathon, 2024.",
         "<strong>3rd Place</strong>, Mei-Chu Hackathon, Kronos Research Track (Quantitative Trading)."
       ]
-    },
-    {
-      group: "Mind Sports",
-      icon: "fas fa-chess-knight",
-      items: [
-        "<strong>Six-dan Go player</strong> (top 0.01% in Taiwan).",
-        "<strong>Champion</strong>, Othello Competition, National Taiwan University."
-      ]
     }
   ],
 
@@ -385,7 +376,7 @@ If you are interested in collaborating, feel free to book a time below or reach 
       category: "Decision-Making & Applied ML",
       role: "Co-author",
       status: "Accepted",
-      venue: "2024 International Computer Symposium (ICS), IEEE",
+      venue: "ICS 2024",
       links: { pdf: "https://ieeexplore.ieee.org/abstract/document/10959961" }
     }
   ],

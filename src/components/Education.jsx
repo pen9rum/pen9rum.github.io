@@ -9,7 +9,6 @@ const Education = ({ education }) => (
         {education.map((e) => (
           <Entry key={e.school} tag={e.period}>
             <div className="entry-org">
-              {e.image && <img className="entry-logo" src={e.image} alt="" loading="lazy" />}
               <h5 className="entry-title">{e.school}</h5>
             </div>
             <p className="entry-sub">{e.degree}</p>

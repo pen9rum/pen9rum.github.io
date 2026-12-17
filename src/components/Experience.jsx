@@ -9,7 +9,6 @@ const Experience = ({ id, title, items }) => (
         {items.map((e, i) => (
           <Entry key={i} tag={e.period}>
             <div className="entry-org">
-              {e.image && <img className="entry-logo" src={e.image} alt="" loading="lazy" />}
               <h5 className="entry-title">{e.company}</h5>
             </div>
             <p className="entry-sub">{e.title}</p>

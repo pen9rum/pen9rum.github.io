@@ -75,7 +75,7 @@ const App = () => {
         <hr className="m-0" />
         <Service teaching={resumeData.teaching} reviewerService={resumeData.reviewerService} />
         <hr className="m-0" />
-        <Awards honors={resumeData.honors} hobbies={resumeData.personal.hobbies} />
+        <Awards honors={resumeData.honors} />
         <hr className="m-0" />
         <Contact personal={resumeData.personal} stats={stats} />
       </div>

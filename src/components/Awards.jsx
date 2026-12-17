@@ -1,7 +1,7 @@
 import React from 'react';
 import { Entry, EntryList, SectionHeader } from './Entry';
 
-const Awards = ({ honors, hobbies }) => (
+const Awards = ({ honors }) => (
   <section className="resume-section" id="honors">
     <div className="resume-section-content">
       <SectionHeader title="Honors & Awards" />
@@ -13,13 +13,6 @@ const Awards = ({ honors, hobbies }) => (
             </ul>
           </Entry>
         ))}
-        {hobbies && (
-          <Entry tag="Interests">
-            <div className="entry-meta mt-0">
-              {hobbies.map((h) => <span key={h} className="entry-chip">{h}</span>)}
-            </div>
-          </Entry>
-        )}
       </EntryList>
     </div>
   </section>

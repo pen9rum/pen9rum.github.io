@@ -41,7 +41,7 @@ const PublicationCard = ({ publication: p }) => {
           <p className="pub-authors" dangerouslySetInnerHTML={{ __html: highlightAuthor(p.authors) }} />
         )}
 
-        {accepted && p.venue && <p className="pub-venue-full">{p.venue}</p>}
+        {accepted && p.venue && p.venue !== venueTag(p) && <p className="pub-venue-full">{p.venue}</p>}
 
         <div className="pub-meta">
           {p.role && <span className="pub-chip pub-chip-role">{p.role}</span>}

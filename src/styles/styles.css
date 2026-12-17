@@ -11537,10 +11537,117 @@ section.resume-section .resume-section-content {
   }
 }
 
-/* Links use the same accent everywhere (template default was orange) */
+/* =====================================================================
+   Orange highlights (from the original template) + larger reading sizes
+   red = brand (sidebar, name, accepted venues, roles)
+   orange = links, active states, small highlights
+   ===================================================================== */
+:root {
+  --orange: #bd5d38;
+  --orange-dark: #9c4a2b;
+  --orange-soft: rgba(189, 93, 56, 0.1);
+  --label-col: 9.5rem;
+}
+
 a {
-  color: var(--accent);
+  color: var(--orange);
 }
 a:hover {
-  color: #8f0505;
+  color: var(--orange-dark);
 }
+
+/* links inside text: orange, like the original site */
+.about-bio a,
+.entry-note a,
+.entry-text a,
+.entry-bullets a {
+  color: var(--orange);
+  text-decoration-color: rgba(189, 93, 56, 0.45);
+}
+.about-links a,
+.entry-link,
+.pub-link {
+  color: var(--orange);
+}
+.about-links a:hover,
+.entry-link:hover,
+.pub-link:hover,
+.pub-title a:hover {
+  color: var(--orange-dark);
+}
+.section-aside {
+  color: var(--orange);
+}
+
+/* active filter tab + "New" badge in orange instead of black */
+.pub-tab.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+.pub-tab:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.pub-new {
+  background: var(--orange);
+}
+.entry-bullets li::marker {
+  color: var(--orange);
+}
+.subsection-title,
+.pub-year {
+  color: var(--orange);
+}
+.entry:hover,
+.pub-item:hover {
+  background: linear-gradient(90deg, var(--orange-soft), transparent 70%);
+}
+.stat-line strong {
+  color: var(--orange);
+}
+.btn-outline-dark {
+  --bs-btn-color: var(--orange);
+  --bs-btn-border-color: var(--orange);
+  --bs-btn-hover-bg: var(--orange);
+  --bs-btn-hover-border-color: var(--orange);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--orange-dark);
+  --bs-btn-active-border-color: var(--orange-dark);
+}
+
+/* ---------- Type scale (closer to typical academic homepages) ---------- */
+.about-contact { font-size: 1.05rem; }
+.about-bio { font-size: 1.15rem; line-height: 1.8; }
+.about-links { gap: 0.5rem 1.4rem; }
+.about-links a { font-size: 1.02rem; }
+.about-actions .btn { font-size: 1.02rem; padding: 0.55rem 1.1rem; }
+
+.subsection-title { font-size: 0.92rem; margin-top: 2.5rem; }
+.pub-year { font-size: 0.95rem; }
+
+.entry,
+.pub-item { padding: 1.3rem 0.5rem; gap: 1.5rem; }
+.entry-tag-text { font-size: 0.95rem; }
+.entry-tag-box,
+.pub-venue { font-size: 0.85rem; padding: 0.32rem 0.6rem; }
+
+.entry-title,
+.pub-title { font-size: 1.22rem; margin-bottom: 0.3rem; }
+.entry-title-sm { font-size: 1.1rem; }
+.entry-sub { font-size: 1.05rem; }
+.entry-note { font-size: 1rem; }
+.entry-text,
+.entry-bullets { font-size: 1.04rem; line-height: 1.7; }
+.pub-authors { font-size: 1rem; }
+.pub-venue-full { font-size: 0.98rem; }
+.entry-meta,
+.pub-meta { font-size: 0.95rem; gap: 0.4rem 1.1rem; margin-top: 0.55rem; }
+
+.stat-line strong { font-size: 2rem; }
+.stat-line span { font-size: 1rem; }
+.sync-note { font-size: 0.92rem; }
+.pub-tab { font-size: 1rem; padding: 0.42rem 1rem; }
+.pub-new { font-size: 0.72rem; }
+
+#sideNav .navbar-nav .nav-item .nav-link { font-size: 1.02rem; }
