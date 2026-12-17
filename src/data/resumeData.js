@@ -61,6 +61,10 @@ If you are interested in collaborating, feel free to book a time below or reach 
   // 最新消息
   news: [
     {
+      date: "Dec. 2026",
+      content: `${link("https://arxiv.org/abs/2609.38912", "<strong>STITCH: Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives</strong>")} was accepted to <strong>ICLR 2027</strong>!`
+    },
+    {
       date: "Oct. 2026",
       content: `New first-author preprint ${link("https://arxiv.org/abs/2610.04977", "<strong>Do LLMs Understand Sequential Structure? A Controlled Study of Inference and Generation</strong>")} is on arXiv.`
     },
@@ -332,7 +336,15 @@ If you are interested in collaborating, feel free to book a time below or reach 
     { match: "The Last Mile to the Real World", category: "LLM Agents & Reasoning", role: "Co-author" },
     { match: "Can the Library Speak", category: "LLM Agents & Reasoning", role: "Co-author" },
     { match: "Large-scale repository engineering", category: "LLM Agents & Reasoning", role: "Co-author" },
-    { match: "Composing Task-specific Agent Harnesses", category: "LLM Agents & Reasoning", role: "Co-author" },
+    {
+      match: "Composing Task-specific Agent Harnesses",
+      category: "LLM Agents & Reasoning",
+      role: "Co-author",
+      status: "Accepted",
+      venue: "ICLR 2027",
+      links: { pdf: "https://arxiv.org/abs/2609.38912" },
+      featured: true
+    },
     {
       match: "When Successful Knowledge Graph Edits",
       category: "Retrieval & Knowledge",
