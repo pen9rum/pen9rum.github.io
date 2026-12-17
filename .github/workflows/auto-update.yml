@@ -78,7 +78,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/scholar.json index.html bundle.js bundle.js.LICENSE.txt sitemap.xml robots.txt
+          git add src/data/scholar.json index.html bundle.js bundle.js.LICENSE.txt styles.css sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0

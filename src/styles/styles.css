@@ -11668,3 +11668,145 @@ section.resume-section .resume-section-content {
 .about-bio {
   max-width: 60rem;
 }
+
+/* =====================================================================
+   Card layout: tinted page, each section a white card, less empty space
+   ===================================================================== */
+body {
+  background: #f4f1ec;
+}
+section.resume-section {
+  min-height: 0 !important;
+  padding: 1.25rem 1.5rem;
+  display: block;
+}
+section.resume-section:first-of-type {
+  padding-top: 2rem;
+}
+section.resume-section .resume-section-content {
+  background: #fff;
+  border: 1px solid #ebe5dd;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.04), 0 10px 30px rgba(60, 40, 20, 0.05);
+  padding: 2.5rem 3rem;
+  animation: none;
+}
+.container-fluid > hr.m-0 {
+  display: none;
+}
+.container-fluid {
+  padding-bottom: 2rem !important;
+}
+
+/* Section titles get a short orange underline */
+.section-head {
+  margin-bottom: 1.5rem;
+}
+.section-head h2 {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+.section-head h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+.subsection-title {
+  margin-top: 2rem;
+}
+
+/* About: two columns (bio + at-a-glance card) */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+.about-bio {
+  max-width: none;
+}
+.about-links {
+  margin-top: 0.5rem;
+}
+.about-glance {
+  padding: 1.5rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(160deg, #fbf3ec 0%, #f7ebe2 100%);
+  border: 1px solid #f0dccd;
+}
+.glance-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.35rem;
+}
+.glance-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.glance-sub {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  margin-bottom: 1.1rem;
+}
+.glance-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.glance-stats a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  border: 1px solid #f0dccd;
+  text-decoration: none;
+  transition: transform var(--resume-transition), box-shadow var(--resume-transition);
+}
+.glance-stats a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(189, 93, 56, 0.15);
+}
+.glance-stats strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--orange);
+}
+.glance-stats span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* Entries: a touch more color */
+.entry-list,
+.pub-list {
+  border-top: 2px solid #f0e6dc;
+}
+.entry-tag-text {
+  color: var(--ink-2);
+}
+
+@media (max-width: 1199.98px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767.98px) {
+  section.resume-section {
+    padding: 0.75rem;
+  }
+  section.resume-section .resume-section-content {
+    padding: 1.5rem 1.25rem;
+  }
+}

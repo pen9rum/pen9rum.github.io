@@ -1,7 +1,10 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
-module.exports = {
+module.exports = (env, argv) => {
+  const prod = argv.mode === 'production';
+  return {
   entry: './src/index.js',
   output: {
     path: path.resolve(__dirname, 'dist'),
@@ -22,7 +25,8 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader']
+        // Production: real <link> stylesheet so prerendered HTML is styled before JS runs.
+        use: [prod ? MiniCssExtractPlugin.loader : 'style-loader', 'css-loader']
       },
       {
         test: /\.(png|jpg|jpeg|gif|ico)$/,
@@ -38,7 +42,8 @@ module.exports = {
       template: './src/index.html',
       filename: 'index.html',
       hash: true
-    })
+    }),
+    ...(prod ? [new MiniCssExtractPlugin({ filename: 'styles.css' })] : []),
   ],
   devServer: {
     static: [
@@ -57,4 +62,5 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.jsx']
   }
+};
 };
