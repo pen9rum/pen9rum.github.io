@@ -38,7 +38,7 @@ const Navigation = ({ personal, navigation, stats }) => (
     {typeof stats.views === 'number' && (
       <div className="nav-visits d-none d-lg-block" title="Page views / unique visitors">
         <i className="far fa-eye me-1"></i>
-        {formatCount(stats.views)} views · {formatCount(stats.visitors)} visitors
+        {formatCount(stats.views)} {stats.views === 1 ? 'view' : 'views'} · {formatCount(stats.visitors)} {stats.visitors === 1 ? 'visitor' : 'visitors'}
       </div>
     )}
   </nav>

@@ -11651,3 +11651,20 @@ a:hover {
 .pub-new { font-size: 0.72rem; }
 
 #sideNav .navbar-nav .nav-item .nav-link { font-size: 1.02rem; }
+
+/* ---------- Wide screens: center the content column and scale type ---------- */
+html {
+  /* 16px on laptops, grows to 19px on large monitors */
+  font-size: clamp(16px, calc(8px + 0.55vw), 19px);
+}
+section.resume-section {
+  max-width: none;
+  justify-content: center;
+}
+section.resume-section .resume-section-content {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.about-bio {
+  max-width: 60rem;
+}
