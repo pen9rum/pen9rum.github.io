@@ -1,7 +1,7 @@
 {
   "user": "NzBilksAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=NzBilksAAAAJ&hl=en",
-  "updatedAt": "2026-12-17T15:35:40Z",
+  "updatedAt": "2026-12-18T21:40:32Z",
   "metrics": {
     "citations": 63,
     "citationsRecent": 63,
@@ -163,8 +163,7 @@
       "citations": 1,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:UeHWp8X0CEIC",
       "arxiv": null,
-      "firstSeen": null,
-      "arxivChecked": true
+      "firstSeen": null
     },
     {
       "title": "Social Temperature: Real-Time Social Activity Monitoring Based on Deep Learning Methods",
@@ -174,8 +173,7 @@
       "citations": 0,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:u-x6o8ySG0sC",
       "arxiv": null,
-      "firstSeen": null,
-      "arxivChecked": true
+      "firstSeen": null
     }
   ]
 }
