@@ -50,3 +50,7 @@ Thumbs.db
 # 注意：
 # - 根目錄的 bundle.js / bundle.js.LICENSE.txt / index.html
 #   是 GitHub Pages 實際部署檔，這裡「不忽略」。
+
+# 9) Python 快取
+__pycache__/
+*.pyc
