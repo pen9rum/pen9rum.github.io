@@ -14,7 +14,10 @@ const SELECTED = 'Selected';
 
 const formatDate = (iso) =>
   iso
-    ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+    ? new Date(iso).toLocaleString('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      })
     : '—';
 
 const filterBy = (tab) => {
@@ -63,7 +66,8 @@ const Publications = () => {
           )}
         </div>
         <p className="sync-note">
-          Auto-synced from Google Scholar and alphaXiv daily · last updated {formatDate(scholarMeta.updatedAt)}
+          Auto-synced · Google Scholar updated {formatDate(scholarMeta.updatedAt)} · alphaXiv updated{' '}
+          {formatDate(scholarMeta.alphaxivUpdatedAt || scholarMeta.updatedAt)}
         </p>
 
         <div className="pub-tabs" role="tablist">

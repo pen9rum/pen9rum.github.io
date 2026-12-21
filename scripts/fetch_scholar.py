@@ -169,68 +169,97 @@ def alphaxiv_citations(user: str, arxiv_urls: list) -> int | None:
     return None
 
 
+def scholar_part(d: dict) -> dict:
+    """The Scholar-sourced data only (no timestamps, no alphaXiv numbers)."""
+    d = json.loads(json.dumps(d))
+    d.pop("updatedAt", None)
+    d.pop("alphaxivUpdatedAt", None)
+    d.get("metrics", {}).pop("alphaxivCitations", None)
+    return d
+
+
 def main() -> int:
+    """Google Scholar and alphaXiv are updated independently: Scholar often
+    blocks cloud machines, but the alphaXiv number still refreshes every run.
+    updatedAt / alphaxivUpdatedAt record when each source's data last changed.
+    Exit code 1 means Scholar was blocked (alphaXiv may still have been saved)."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--user", default=DEFAULT_USER)
     args = parser.parse_args()
 
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
+
     url = f"{BASE}/citations?user={args.user}&hl=en&cstart=0&pagesize=100&sortby=pubdate"
     try:
         data = parse_profile(fetch(url), args.user)
+        scholar_ok = True
     except Exception as err:  # noqa: BLE001
-        print(f"[scholar] {err}; keeping existing {OUT_PATH.name}", file=sys.stderr)
-        return 1
+        print(f"[scholar] {err}; keeping existing Scholar data", file=sys.stderr)
+        if not old:
+            return 1
+        data = json.loads(json.dumps(old))
+        scholar_ok = False
 
-    old = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
+    if scholar_ok:
+        # Papers Scholar lists without an arXiv link: look them up on arXiv by title
+        known = {norm(p["title"]): p for p in old.get("publications", [])}
+        today = now[:10]
+        for p in data["publications"]:
+            prev = known.get(norm(p["title"]), {})
+            # First time this paper showed up on Scholar; the site marks recent ones "New".
+            # Papers already listed before this field existed get no date (never "New").
+            p["firstSeen"] = prev.get("firstSeen") if prev else today
+            if prev.get("arxivChecked") and not p["arxiv"]:
+                p["arxivChecked"] = True  # looked up before: not on arXiv
+                continue
+            if p["arxiv"]:
+                continue
+            found = prev.get("arxiv") or find_arxiv_by_title(p["title"])
+            p["arxiv"] = found or None
+            if found is None:  # arXiv answered: not there. Do not ask again.
+                p["arxivChecked"] = True
 
-    # Papers Scholar lists without an arXiv link: look them up on arXiv by title
-    known = {norm(p["title"]): p for p in old.get("publications", [])}
-    today = data["updatedAt"][:10]
-    for p in data["publications"]:
-        prev = known.get(norm(p["title"]), {})
-        # First time this paper showed up on Scholar; the site marks recent ones "New".
-        # Papers already listed before this field existed get no date (never "New").
-        p["firstSeen"] = prev.get("firstSeen") if prev else today
-        if p["arxiv"] or prev.get("arxivChecked"):
-            continue
-        found = prev.get("arxiv") or find_arxiv_by_title(p["title"])
-        p["arxiv"] = found or None
-        if found is None:  # arXiv answered: not there. Do not ask again.
-            p["arxivChecked"] = True
+        # Abstracts (used on the site to auto-tag topics). Fetched once per paper.
+        need = {}
+        for p in data["publications"]:
+            prev = known.get(norm(p["title"]), {})
+            if prev.get("abstract"):
+                p["abstract"] = prev["abstract"]
+                continue
+            m = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]+\.[0-9]+)", p.get("arxiv") or "")
+            if m:
+                need[m.group(1)] = p
+        if need:
+            time.sleep(3)
+            for aid, abstract in fetch_abstracts(list(need)).items():
+                if aid in need:
+                    need[aid]["abstract"] = abstract
 
-    # Abstracts (used on the site to auto-tag topics). Fetched once per paper.
-    need = {}
-    for p in data["publications"]:
-        prev = known.get(norm(p["title"]), {})
-        if prev.get("abstract"):
-            p["abstract"] = prev["abstract"]
-            continue
-        m = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]+\.[0-9]+)", p.get("arxiv") or "")
-        if m:
-            need[m.group(1)] = p
-    if need:
-        time.sleep(3)
-        for aid, abstract in fetch_abstracts(list(need)).items():
-            if aid in need:
-                need[aid]["abstract"] = abstract
+        # Keep the old Scholar timestamp when Scholar's data did not change
+        data["updatedAt"] = now if (not old or scholar_part(data) != scholar_part(old)) else old.get("updatedAt", now)
 
+    # alphaXiv: refreshed on every run, whether or not Scholar got through
+    old_ax = old.get("metrics", {}).get("alphaxivCitations")
     ax = alphaxiv_citations(args.user, [p["arxiv"] for p in data["publications"] if p.get("arxiv")])
     if ax is None:  # alphaXiv unreachable: keep the last known value
-        ax = old.get("metrics", {}).get("alphaxivCitations")
+        ax = old_ax
     if ax is not None:
         data["metrics"]["alphaxivCitations"] = ax
+    data["alphaxivUpdatedAt"] = (
+        now if ax != old_ax else old.get("alphaxivUpdatedAt") or old.get("updatedAt") or now
+    )
 
-    # Skip rewriting when nothing but the timestamp changed, so scheduled runs
-    # do not create empty commits.
-    if old:
-        if {**old, "updatedAt": None} == {**data, "updatedAt": None}:
-            print("[scholar] no changes")
-            return 0
+    # Nothing changed: leave the file alone so scheduled runs make no commits
+    if old and data == old:
+        print("[scholar] no changes" + ("" if scholar_ok else " (Scholar blocked)"))
+        return 0 if scholar_ok else 1
 
     OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     m = data["metrics"]
-    print(f"[scholar] {len(data['publications'])} publications, {m.get('citations', '?')} citations -> {OUT_PATH}")
-    return 0
+    print(f"[scholar] {len(data['publications'])} publications, {m.get('citations', '?')} citations, "
+          f"alphaXiv {m.get('alphaxivCitations', '?')}" + ("" if scholar_ok else " (Scholar blocked; alphaXiv only)"))
+    return 0 if scholar_ok else 1
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ name: Auto update site
 
 on:
   schedule:
-    - cron: "0 18 * * *" # 每天 UTC 18:00（台灣 02:00 / 美中 12:00 或 13:00）
+    - cron: "17 */3 * * *" # 每 3 小時一次。Google Scholar 常擋 GitHub 的機器，多試幾次才抓得到
   workflow_dispatch:
 
 permissions:

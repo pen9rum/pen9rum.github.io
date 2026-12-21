@@ -1,15 +1,15 @@
 {
   "user": "NzBilksAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=NzBilksAAAAJ&hl=en",
-  "updatedAt": "2026-12-18T21:40:32Z",
+  "updatedAt": "2026-12-21T23:43:26Z",
   "metrics": {
-    "citations": 63,
-    "citationsRecent": 63,
+    "citations": 64,
+    "citationsRecent": 64,
     "hIndex": 3,
     "hIndexRecent": 3,
     "i10Index": 1,
     "i10IndexRecent": 1,
-    "alphaxivCitations": 70
+    "alphaxivCitations": 71
   },
   "publications": [
     {
@@ -149,7 +149,7 @@
       "authors": "HL Hsu, J Wang, J Tzeng",
       "venue": "arXiv preprint arXiv:2503.23013",
       "year": 2025,
-      "citations": 45,
+      "citations": 46,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:LkGwnXOMwfcC",
       "arxiv": "https://arxiv.org/abs/2503.23013",
       "firstSeen": null,
@@ -163,7 +163,8 @@
       "citations": 1,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:UeHWp8X0CEIC",
       "arxiv": null,
-      "firstSeen": null
+      "firstSeen": null,
+      "arxivChecked": true
     },
     {
       "title": "Social Temperature: Real-Time Social Activity Monitoring Based on Deep Learning Methods",
@@ -173,7 +174,9 @@
       "citations": 0,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:u-x6o8ySG0sC",
       "arxiv": null,
-      "firstSeen": null
+      "firstSeen": null,
+      "arxivChecked": true
     }
-  ]
+  ],
+  "alphaxivUpdatedAt": "2026-12-21T23:29:53Z"
 }

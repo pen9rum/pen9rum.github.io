@@ -107,6 +107,7 @@ export const publicationTopics = [
 export const scholarMeta = {
   metrics: scholar.metrics || {},
   updatedAt: scholar.updatedAt,
+  alphaxivUpdatedAt: scholar.alphaxivUpdatedAt,
   profileUrl: scholar.profileUrl
 };
 
