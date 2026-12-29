@@ -1,10 +1,10 @@
 {
   "user": "NzBilksAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=NzBilksAAAAJ&hl=en",
-  "updatedAt": "2026-12-27T05:40:55Z",
+  "updatedAt": "2026-12-29T07:01:46Z",
   "metrics": {
-    "citations": 70,
-    "citationsRecent": 70,
+    "citations": 69,
+    "citationsRecent": 69,
     "hIndex": 3,
     "hIndexRecent": 3,
     "i10Index": 1,
@@ -149,7 +149,7 @@
       "authors": "HL Hsu, J Wang, J Tzeng",
       "venue": "arXiv preprint arXiv:2503.23013",
       "year": 2025,
-      "citations": 48,
+      "citations": 47,
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NzBilksAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=NzBilksAAAAJ:LkGwnXOMwfcC",
       "arxiv": "https://arxiv.org/abs/2503.23013",
       "firstSeen": null,
